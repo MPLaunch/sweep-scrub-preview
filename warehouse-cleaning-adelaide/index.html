@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Warehouse Floor Cleaning Adelaide | Sweep Scrub</title><meta name="description" content="Warehouse sweeping and scrubbing in Adelaide, in the aisles, on the docks and out in the yard. Fixed price in writing. Call 1300 479 337."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/avif" imagesrcset="../assets/img/warehouse-640.avif 640w, ../assets/img/warehouse-1100.avif 1100w, ../assets/img/warehouse-2045.avif 2045w" imagesizes="100vw" fetchpriority="high">
+<style>@font-face{font-family:Archivo;src:url(../assets/fonts/archivo.woff2) format("woff2");font-weight:400 900;font-stretch:100% 125%;font-display:swap}
+:root{--y:#FFF212;--b:#00ADEE;--k:#0b0b0b;--ink:#1b1b1a;--clean:#d1d0cd;--dirt:#7e7568;--wrap:1280px;--edge:max(24px,calc((100vw - var(--wrap))/2));--hh:96px;--lh:82px;--gap:clamp(28px,4vw,72px)}
+@media(min-width:1600px){:root{--wrap:1480px;--hh:108px;--lh:92px}}
+@media(min-width:1900px){:root{--wrap:1680px;--hh:118px;--lh:100px}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 12px)}
+body{margin:0;font:500 18px/1.55 Archivo,Arial,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
+@media(min-width:1600px){body{font-size:20px}}
+h1,h2,h3,p,ul,ol,figure,blockquote,fieldset{margin:0;padding:0;border:0}
+ul,ol{list-style:none}
+h1,h2,h3,.big,.btn,.pl,legend{font-weight:900;font-stretch:116%;color:var(--k);letter-spacing:-.022em;line-height:1;text-wrap:balance}
+p,blockquote{text-wrap:pretty}
+h2{font-size:clamp(36px,4vw,72px);line-height:.98}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:4px solid var(--k);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.skip{position:absolute;left:-999px;top:0;z-index:99;background:var(--y);padding:12px 18px;color:#000}.skip:focus{left:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{width:100%;padding-inline:var(--edge);position:relative}
+
+/* header: their logo hangs in the middle and its two stripes run the full width of the building */
+.top{position:sticky;top:0;z-index:30;height:var(--hh);--s:calc(var(--lh)/372);background:#fff}
+.bar{height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:end}
+.logo{display:block;position:relative;z-index:0;height:var(--lh);width:calc(836*var(--s));margin-bottom:-2px}
+.logo img{position:absolute;top:0;left:calc(-12000*var(--s));height:100%;width:auto;max-width:none;pointer-events:none}
+.nav,.ring,.menu,.fserv,.foot address,.abn{position:relative;z-index:1}
+.nav{display:flex;gap:clamp(18px,2vw,40px);align-self:start;height:calc(100% - 54.5*var(--s));align-items:center}
+.nav a{text-decoration:none;font-weight:700;color:var(--k);padding:12px 0;font-size:.95em}
+.nav a:hover{box-shadow:inset 0 -5px var(--y)}
+.ring{align-self:start;justify-self:end;height:calc(100% - 54.5*var(--s));display:flex;align-items:center;gap:18px;text-decoration:none;color:var(--k);white-space:nowrap}
+.ring span{font-weight:700;font-size:.95em}
+.ring b{font-weight:900;font-stretch:116%;font-size:clamp(24px,1.95vw,38px);letter-spacing:-.02em}
+.menu,.sheet{display:none}
+
+/* the floor: their own yard, laid flat. Dirty underneath, clean on top */
+main{display:block;position:relative;background:var(--dirt) url(../assets/img/floor-dirty-1000.webp) 50% 0/1000px}
+section,.turn{position:relative}
+.wipe{position:absolute;inset:0;pointer-events:none}
+.lane,.soft{position:absolute;inset:0;width:100%;height:100%}
+.lane{overflow:hidden;background:var(--clean) url(../assets/img/floor-clean-1000.webp) 50% 0/1000px}
+.soft{overflow:hidden}.soft *{fill:none;stroke:#cfceca;stroke-linejoin:round}
+.soft *{stroke-opacity:.13}.s1{stroke-width:50px}.s2{stroke-width:42px}.s3{stroke-width:35px}.s4{stroke-width:28px}.s5{stroke-width:22px}.s6{stroke-width:16px}.s7{stroke-width:10px}.s8{stroke-width:5px}
+.m{display:none}
+section>.wrap{z-index:1}
+.turn{height:calc(clamp(84px,6.6vw,118px)*var(--k,1))}
+/* the scroll clean-up: only the turns (no words in them) are ever dirty. site.js runs a wet scrubbed pass across each one,
+   once, toward the next block. Everything with words on it is clean from the start. */
+.moving .turn .lane:after{content:"";position:absolute;top:0;bottom:0;width:min(34vw,460px);opacity:var(--wet,0)}
+.moving .go-r .lane:after{right:calc(100% - var(--f,0px));background:linear-gradient(90deg,transparent,rgba(58,64,68,.2) 55%,rgba(46,52,56,.42))}
+.moving .go-l .lane:after{left:calc(100% - var(--f,0px));background:linear-gradient(-90deg,transparent,rgba(58,64,68,.2) 55%,rgba(46,52,56,.42))}
+
+/* first screen */
+.hero{height:100vh;height:100svh;min-height:600px;margin-top:calc(-1*var(--hh));padding-top:var(--hh);display:flex;flex-direction:column;overflow:clip}
+.sky{position:absolute;inset:0 0 calc(var(--ap) - 34px);--x:0}
+.hero{--ap:clamp(178px,21vh,250px)}
+.sky img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.sky:after{content:"";position:absolute;inset:auto 0 0;height:34px;background:linear-gradient(transparent,rgba(90,86,82,.55))}
+.headline{flex:1;padding-top:clamp(12px,2.6vh,40px)}
+.headline h1{margin-left:calc(32vw - var(--edge))}
+h1{font-size:min(5.68vw,111px);line-height:.96;letter-spacing:-.035em;text-wrap:nowrap}
+h1 small{display:block;font-size:clamp(17px,1.42vw,28px);font-weight:700;font-stretch:100%;letter-spacing:-.005em;line-height:1.3;margin-top:.5em;max-width:33em;text-wrap:balance}
+.apron{position:relative;height:var(--ap);background:var(--dirt) url(../assets/img/floor-dirty-1000.webp) 50% 0/1000px}
+.apron .wipe:after{content:"";position:absolute;inset:0 0 auto;height:70px;background:linear-gradient(rgba(84,81,79,.72),rgba(84,81,79,.24) 50%,transparent)}
+.start{z-index:1;height:100%;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:var(--gap);align-items:center}
+.ask h2{font-size:clamp(25px,2.3vw,44px)}.ask p{font-weight:700;color:var(--k);font-size:clamp(16px,1.15vw,22px);margin:.3em 0 .65em}
+.pls{display:flex;gap:10px}
+.pl{flex:1 1 auto;background:var(--y);text-align:center;text-decoration:none;font-size:clamp(15px,1.12vw,21px);letter-spacing:-.01em;padding:1.25em .7em;white-space:nowrap;transition:background .15s,color .15s}
+.pl:hover,.btn:hover{background:var(--k);color:var(--y)}
+.hrev{font-size:clamp(16px,1.08vw,21px);line-height:1.38;color:var(--k);font-weight:600}
+.hrev figcaption,.rev figcaption{margin-top:.6em;font-size:.86em;font-weight:700;color:var(--k)}
+.stars{letter-spacing:.08em;margin-right:.5em;background:var(--k);color:var(--y);padding:.18em .4em .14em .48em;font-size:.95em}
+
+/* sections */
+.intro{padding:clamp(34px,3.6vw,64px) 0 clamp(28px,2.6vw,46px)}
+.intro h2{font-size:clamp(42px,5.7vw,104px);line-height:.95;letter-spacing:-.035em}
+.intro p{font-size:clamp(18px,1.45vw,26px);line-height:1.4;max-width:27em;margin-top:.8em;font-weight:600}
+.scene{min-height:clamp(470px,34vw,640px);display:grid;align-items:center}
+.shot{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;background:#555;z-index:1}
+.pic-right .shot{right:0}.pic-left .shot{left:0}
+.shot picture,.shot img{display:block;width:100%;height:100%}.shot img{object-fit:cover}
+.shot figcaption{position:absolute;bottom:0;right:0;background:var(--clean);color:var(--k);font-size:15px;font-weight:700;padding:9px 16px 7px 14px}
+.say{width:calc(50% - var(--gap));padding-block:clamp(34px,3.2vw,56px)}
+.pic-left .say{margin-left:auto}
+.say p{margin-top:.9em;max-width:36em}
+.say h2+p,.say .lead{font-size:1.14em}
+.go{display:inline-block;margin-top:1.2em;font-weight:900;font-stretch:108%;color:var(--k);text-decoration:none;padding:4px 0 9px;box-shadow:inset 0 -8px var(--y);transition:box-shadow .2s}
+.go:hover{box-shadow:inset 0 -2.2em var(--y)}
+.own{margin-top:1.2em}.own p{font-size:clamp(20px,1.55vw,28px);line-height:1.22;font-weight:900;font-stretch:108%;letter-spacing:-.015em;color:var(--k);max-width:24em;margin:0}
+.scene .rev blockquote p{max-width:32em}
+.scene .rev{margin-top:1.6em;padding-top:1.1em;border-top:10px solid var(--y)}
+
+/* clean this floor */
+.phead{display:flex;align-items:end;justify-content:space-between;gap:var(--gap);padding-top:clamp(6px,1vw,18px);padding-bottom:clamp(18px,1.7vw,30px)}
+.phead h2{font-size:clamp(46px,6.6vw,120px);letter-spacing:-.04em;line-height:.9;flex:none}
+.phead p{max-width:25em;font-size:1.14em;font-weight:600}
+.yard{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:0 10px;background:var(--y)}
+.yard figure:nth-child(1){order:2}
+.yard img{width:100%;height:100%;object-fit:cover}
+.yard figcaption{position:absolute;margin-top:-42px;background:var(--y);color:#000;font-weight:900;padding:7px 14px;height:42px}
+.yard figure{overflow:hidden}
+.yard.live{display:block;height:min(44vw,76vh);overflow:hidden;cursor:none;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#8b8a87;border-block:14px solid var(--y)}
+.yard.live figure{position:absolute;inset:0}.yard.live figcaption,.yard.live .before{display:none}
+.yard.live picture{display:block;height:100%}
+.yard canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity .5s}
+.yard:focus-visible{outline-offset:-10px}
+.yard.live .deck{opacity:0}.yard.ready .deck{opacity:1}
+.jsonly{display:none}.js .jsonly{display:inline}.js .btn.jsonly{display:inline-block}.js .tab.jsonly{display:block}
+.deck{position:absolute;left:0;top:0;width:var(--dw);height:calc(var(--dw)*.52);margin:calc(var(--dw)*-.26) 0 0 calc(var(--dw)*-.5);pointer-events:none;transition:opacity .3s}
+.deck i{position:absolute;top:0;width:52%;aspect-ratio:1;background:url(../assets/img/pad.webp) 50%/contain;border-radius:50%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
+.deck i+i{right:0}.deck i:first-child{left:0}
+.deck.on i{animation:spin .5s linear infinite}.deck.on i+i{animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.deck span{position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%);background:var(--y);color:#000;font-weight:900;font-size:17px;line-height:1.2;padding:9px 14px;white-space:nowrap}
+.pfoot{display:flex;justify-content:space-between;align-items:center;gap:20px 40px;padding-top:20px;padding-bottom:8px;flex-wrap:wrap}
+.real{font-weight:700;color:var(--k)}
+.ctl{display:flex;align-items:center;gap:32px}.ctl[hidden]{display:none}
+.pct{white-space:nowrap;font-weight:700;color:var(--k)}.pct b{font-size:38px;font-weight:900;font-stretch:116%;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.btn{appearance:none;border:0;border-radius:0;background:var(--y);font-family:inherit;font-size:1.06em;letter-spacing:-.01em;padding:1.15em 1.5em;cursor:pointer;color:var(--k);transition:background .15s,color .15s}
+
+/* parking bays */
+.fork{padding:clamp(8px,1vw,18px) 0 clamp(16px,1.6vw,30px)}
+.fh{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:var(--gap);align-items:end;margin-bottom:clamp(26px,2.4vw,44px)}
+.fh h2{font-size:clamp(42px,5.2vw,96px);letter-spacing:-.035em;line-height:.93}
+.fh p{font-size:1.14em;font-weight:600}
+.bays{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-right:12px solid var(--y)}
+.bay{border-left:12px solid var(--y);padding:0 clamp(12px,1.3vw,26px) clamp(18px,1.5vw,28px)}
+.bay a{text-decoration:none;display:block}
+.bpic{display:block;position:relative;aspect-ratio:1/.92;overflow:hidden;background:#555}
+.bpic picture,.bpic img{display:block;width:100%;height:100%}.bay:nth-child(2) img{object-position:4% 50%}.bay:nth-child(4) img{object-position:9% 50%}
+.bpic img{object-fit:cover;transition:transform .5s}
+.bay a:hover img{transform:scale(1.04)}
+.bpic i{position:absolute;left:0;bottom:0;background:var(--y);color:#000;font:900 clamp(40px,3.6vw,72px)/1 Archivo,Arial,sans-serif;font-stretch:120%;padding:.14em .26em .08em}
+.bay h3{font-size:clamp(23px,1.85vw,36px);margin:.9em 0 .5em}
+.bay a:hover h3{text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:8px;text-underline-offset:6px}
+
+/* price */
+.price{min-height:clamp(540px,38vw,700px)}
+.price .own p{font-size:clamp(19px,1.4vw,26px);font-weight:700;font-stretch:100%}
+.steps{margin-top:clamp(24px,2.1vw,38px)}
+.steps li{position:relative;padding:0 0 clamp(20px,1.5vw,28px) clamp(62px,5vw,92px)}
+.steps li:before{content:"";position:absolute;left:0;top:0;bottom:10px;width:clamp(34px,2.7vw,52px);background:var(--y);clip-path:polygon(28% 0,72% 0,72% calc(100% - 34px),100% calc(100% - 34px),50% 100%,0 calc(100% - 34px),28% calc(100% - 34px))}
+.steps h3{font-size:clamp(23px,1.75vw,34px)}
+.steps p{margin-top:.45em}
+.papers{padding:0 0 clamp(40px,3.6vw,64px)}
+.hatch{height:32px;background:repeating-linear-gradient(-45deg,var(--y) 0 20px,transparent 20px 40px)}
+.papers .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:clamp(24px,2.2vw,38px) var(--gap)}
+.papers .hatch{grid-column:1/-1}
+.papers h2{font-size:clamp(34px,3.3vw,64px)}
+.papers ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,1.6vw,28px) var(--gap)}
+.papers li b{display:block;font-weight:900;font-stretch:110%;color:var(--k);font-size:1.22em;line-height:1.2;letter-spacing:-.01em}
+
+/* reviews */
+.revs{padding-bottom:clamp(10px,1vw,20px)}
+.score{grid-column:1}
+.score .go{margin-top:1em}
+.r1,.r2{grid-column:2}.r1{grid-row:1/span 2}.r2{grid-row:3}
+.score h2{font-size:clamp(28px,2.6vw,48px)}
+.score b{display:block;font-size:clamp(130px,12.5vw,236px);line-height:.76;letter-spacing:-.06em;margin:0 0 .12em -.04em;font-weight:900}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(26px,2.2vw,40px) var(--gap)}
+.rgrid .rev{border-top:10px solid var(--y);padding-top:1.1em}
+.r0{grid-column:1;grid-row:2/span 2}
+.rgrid{grid-template-rows:auto auto 1fr}
+.rev p+p{margin-top:.9em}
+.rev blockquote{color:var(--k)}
+.r0 blockquote{font-size:clamp(19px,1.32vw,25px);line-height:1.42;font-weight:600;max-width:31em}
+.r1 blockquote,.r2 blockquote{max-width:32em}
+
+.area{min-height:clamp(380px,27vw,500px)}
+.faq{min-height:clamp(520px,36vw,680px)}
+details{border-bottom:3px solid var(--k)}
+.faq h2{margin-bottom:.35em}
+summary{cursor:pointer;list-style:none;padding:16px 54px 16px 0;font-weight:900;font-stretch:106%;font-size:1.14em;line-height:1.25;color:var(--k);position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";position:absolute;right:6px;top:50%;width:24px;height:24px;margin-top:-12px;background:linear-gradient(var(--k),var(--k)) 50%/24px 5px no-repeat,linear-gradient(var(--k),var(--k)) 50%/5px 24px no-repeat}
+details[open] summary:after{background-size:24px 5px,0 0}
+details p{margin:-4px 0 24px!important;max-width:38em}
+
+/* the end of the path: all clean */
+.quote{padding:clamp(8px,1vw,18px) 0 clamp(44px,4vw,72px)}
+.qgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:var(--gap);align-items:start}
+.qcall h2{font-size:clamp(34px,3.7vw,72px)}
+.big{display:block;text-decoration:none;font-size:clamp(110px,12.4vw,222px);font-stretch:125%;line-height:.79;letter-spacing:-.055em;margin:.19em 0 .19em -.05em;font-variant-numeric:tabular-nums;color:var(--k);transition:color .15s}
+.qcall p{font-size:1.14em;font-weight:600}.qcall p a{text-decoration-thickness:4px;text-decoration-color:var(--y);text-underline-offset:5px;overflow-wrap:anywhere}
+.dock{border:14px solid var(--y);padding:clamp(22px,2.3vw,40px)}
+.js .form [data-step="2"]{display:none}.js .form.s2 [data-step="1"]{display:none}.js .form.s2 [data-step="2"]{display:block}
+.back{display:none}.js .back{display:block}
+.step+.step{margin-top:40px}.js .step+.step{margin-top:0}
+.next{display:none}.js .next{display:block}
+legend{font-size:clamp(28px,2.5vw,46px);margin-bottom:.7em}
+.picks{display:flex;flex-wrap:wrap;gap:10px}
+.pick{margin:0!important;flex:1 1 30%;white-space:nowrap}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick span{display:block;background:#fff;color:var(--k);font-weight:900;font-stretch:108%;padding:20px 13px;cursor:pointer;box-shadow:inset 0 0 0 3px transparent}
+.pick span:hover{box-shadow:inset 0 0 0 3px var(--k)}
+.pick input:checked+span{background:var(--k);color:var(--y)}
+.pick input:focus-visible+span{outline:4px solid var(--k);outline-offset:3px}
+.form select{display:block;width:100%;margin-top:7px;border:0;border-radius:0;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M1 1l7 7 7-7' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E") calc(100% - 16px) 50%/16px no-repeat;appearance:none;font:700 18px/1.3 Archivo,Arial,sans-serif;color:#000;padding:16px 44px 16px 16px;min-height:56px}
+.also1{margin-top:14px;font-size:.92em;color:var(--k)}.also1 button{appearance:none;border:0;background:none;font:inherit;font-weight:700;text-decoration:underline;padding:6px 4px;cursor:pointer;color:var(--k)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.form label{display:block;font-weight:700;color:var(--k);font-size:.92em;margin-top:20px}
+.form input:not([type=radio]):not([type=hidden]),textarea{display:block;width:100%;margin-top:7px;border:0;border-radius:0;background:#fff;font:500 18px/1.3 Archivo,Arial,sans-serif;color:#000;padding:16px;min-height:56px}
+::placeholder{color:#5f5f5f;opacity:1}
+.form .btn{margin-top:26px;font-size:1.16em;width:100%}
+.ends{display:flex;gap:20px;align-items:center}
+.back{appearance:none;border:0;background:none;font:700 18px Archivo,Arial,sans-serif;text-decoration:underline;padding:16px 8px;margin-top:26px;cursor:pointer;color:var(--k)}
+.done,.err{margin-top:20px;background:var(--k);color:#fff;padding:18px 20px;font-weight:700}.err{background:#b30000}
+[hidden]{display:none!important}
+
+/* footer */
+.top,.foot{overflow-x:clip}
+.foot{background:#fff;padding-top:clamp(28px,2.4vw,44px);--lh:112px;--s:calc(112px/372)}
+.fgrid{display:grid;grid-template-columns:auto 1fr auto auto;gap:var(--gap);align-items:end;padding-bottom:0}
+.flogo{margin:0}
+.fserv{columns:2;column-gap:40px;max-width:560px}.farea{font-weight:700;color:var(--k);font-size:17px;margin-bottom:10px}.abn{white-space:nowrap}.fserv li{break-inside:avoid}
+.fserv a{display:inline-block;padding:4px 0}
+.fserv,.foot address,.abn{margin-bottom:calc(84*var(--s));font-size:17px;font-style:normal;line-height:1.6}
+.foot a{text-decoration:none}.foot a:hover{text-decoration:underline}
+.credit{text-align:center;padding:20px 24px 22px;font-size:15px}
+.callbar{display:none}
+
+.tab{position:fixed;left:0;z-index:25;writing-mode:vertical-rl;transform:rotate(180deg);appearance:none;border:0;border-radius:0;box-shadow:none;background:var(--k);color:#fff;font:700 13px/1 Archivo,Arial,sans-serif;padding:14px 7px;cursor:pointer}
+.t1{bottom:calc(58% + 4px);background:var(--y);color:#000}.t2{top:calc(42% + 4px)}
+@media(max-width:1370px){.tab{font-size:10px;padding:10px 3px}}
+/* why these pages */
+.why{border:0;border-top:14px solid var(--y);padding:0;width:min(1060px,100vw - 32px);max-width:none;max-height:calc(100dvh - 40px);color:var(--ink);background:#fff;overflow:auto;overscroll-behavior:contain}
+.why::backdrop{background:rgba(0,0,0,.6)}
+.whyin{padding:clamp(20px,3vw,40px);position:relative}.why h2{font-size:clamp(30px,3.2vw,48px)}.why h3{font-size:22px;margin:1.4em 0 .6em}
+.whytop{position:sticky;top:0;z-index:2;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;margin-top:-14px}.why h2:focus{outline:0;box-shadow:none}.px{flex:none;padding:.8em 1.1em;font-size:16px}
+.ba{display:grid;grid-template-columns:1fr 1.25fr;margin:24px 0 22px;clear:both}.ba>div{padding:22px clamp(16px,2.4vw,32px) 24px}.ba h3{margin:0 0 .5em}.ba p{font-weight:600;color:var(--k);line-height:1.35}
+.was{background:#dcdbd8}.now{background:var(--y);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 calc(50% + 26px),26px 50%,0 calc(50% - 26px));padding-left:clamp(40px,4.4vw,60px)!important}
+.ba b{display:block;font-weight:900;font-stretch:116%;letter-spacing:-.05em;line-height:.95;color:var(--k);font-size:clamp(56px,8vw,112px);margin:.08em 0}
+.why p{max-width:60ch;font-size:17px}.why .sm{font-size:15px;line-height:1.45;margin-top:14px}
+.prow li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.7fr) 70px 90px;gap:4px 18px;align-items:baseline;padding:11px 0;border-top:2px solid #d5d4d1;font-size:16px;line-height:1.35}
+.prow a,.prow strong{font-weight:800;color:var(--k)}.prow b{font-weight:900;font-stretch:110%;font-size:22px;text-align:right;color:var(--k)}.prow i{font-style:normal}.prow .tot{border-top:5px solid var(--k)}
+.about{border:0;border-top:14px solid var(--y);max-width:560px;width:calc(100vw - 40px);padding:36px;color:var(--ink)}
+.about::backdrop{background:rgba(0,0,0,.55)}.about h2{font-size:36px;margin-bottom:.5em}.about p{margin-bottom:1em}
+
+@media(max-width:1180px){.ring span{display:none}.pl{white-space:normal;padding:.8em .5em;display:grid;place-items:center}.bays{grid-template-columns:repeat(2,minmax(0,1fr))}.bpic{aspect-ratio:4/3}.fgrid{grid-template-columns:auto 1fr auto}.abn{grid-column:1/-1;order:-1;margin:0}}
+@media(max-width:1000px) and (min-width:761px){.papers .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:761px) and (max-height:820px){.pl{padding-block:1em}.ask h2{margin-bottom:.45em}}
+@media(max-width:760px){
+:root{--hh:70px;--lh:60px;--edge:24px}
+body{font-size:17px;padding-bottom:64px}
+.d{display:none}.m{display:block}
+main,.apron{background-image:url(../assets/img/floor-dirty-500.webp);background-size:700px}.lane{background-image:url(../assets/img/floor-clean-500.webp);background-size:700px}
+.top{position:relative}.bar{grid-template-columns:auto 1fr}.nav,.ring{display:none}
+.bar{padding-left:0}.logo{margin-left:8px}
+.logo img{position:static;height:auto;width:100%}
+.logo:before,.logo:after{content:"";position:absolute;top:calc(312.5*var(--s));height:calc(54.5*var(--s));background:linear-gradient(#FFF212 50%,#00ADEE 50%)}
+.logo:before{right:calc(100% - 4*var(--s));width:var(--lx)}.logo:after{left:calc(832*var(--s));width:calc(100vw - var(--lx) - 832*var(--s))}
+.top .logo{--lx:8px}.foot .logo{--lx:32px}
+.menu{display:block;justify-self:end;align-self:start;height:calc(100% - 54.5*var(--s));appearance:none;border:0;background:none;font:900 18px Archivo,Arial,sans-serif;color:var(--k);padding:0 0 0 24px;cursor:pointer}
+.sheet{display:block;position:absolute;left:0;right:0;top:100%;background:#fff;padding:8px 24px 20px;box-shadow:0 20px 30px rgba(0,0,0,.25)}
+.sheet{max-height:calc(100dvh - 134px);overflow:auto}.sheet a{display:block;font-weight:900;font-size:20px;font-stretch:108%;text-decoration:none;padding:12px 0;border-bottom:3px solid var(--y)}.sheet .sq1{background:var(--y);padding:15px 14px;margin-top:14px}
+.hero{height:calc(100svh - 64px);--ap:262px;min-height:590px}
+.headline{padding-top:14px;text-align:center}.headline h1{margin-left:0}
+h1{font-size:min(14.6vw,70px);line-height:.87;text-wrap:balance}
+h1 small{font-size:15.5px;line-height:1.27;margin-top:.55em;text-wrap:balance}
+.start{display:block;padding-top:15px}
+.ask h2{font-size:26px}.ask p{font-size:15px;margin:3px 0 10px}
+.pls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}.pl{font-size:14.5px;padding:0 6px;height:46px;letter-spacing:-.02em}
+.pl:nth-child(5){grid-column:span 2}
+.hrev{font-size:0;margin-top:12px}.hrev blockquote{font-size:14px;line-height:1.3;display:-webkit-box}.hrev figcaption{font-size:12.5px;margin-top:6px}
+.intro h2{font-size:10.6vw}.intro br{display:none}
+.turn{height:calc(60px*var(--k,1))}.wide{display:none}.r0 p,.r1 p,.r2 p{margin-top:0!important}
+.s1{stroke-width:24px}.s2{stroke-width:20px}.s3{stroke-width:17px}.s4{stroke-width:14px}.s5{stroke-width:11px}.s6{stroke-width:8px}.s7{stroke-width:5px}.s8{stroke-width:2px}
+.intro p{font-size:18px}
+.scene,.area,.faq,.price{display:block;min-height:0}
+.shot{position:relative;width:100%;aspect-ratio:3/2;height:auto}.price .shot{aspect-ratio:5/4}.faq .shot,.area .shot{aspect-ratio:16/9}
+.say,.pic-left .say{width:100%;padding-block:20px 6px;margin:0}
+.phead{display:block}.phead h2{font-size:15.4vw}.phead p{margin-top:12px}
+.yard.live{height:min(104vw,60vh)}
+.pfoot{display:block}.ctl{justify-content:space-between;margin-top:16px;gap:14px}.ctl .btn{padding:1.1em 1em;font-size:16px}
+.fh{display:block}.fh h2{font-size:13vw}.fh p{margin-top:18px}
+.bays{grid-template-columns:1fr 1fr;border-right-width:8px;margin-inline:-10px}.bay{border-left-width:8px;padding:0 8px 18px}.bpic{aspect-ratio:1}.bay h3{font-size:18px;margin:.7em 0 .4em}.bay p{font-size:15px;line-height:1.4}
+.papers .wrap{display:block}.papers h2{margin:22px 0 16px}.papers ul{grid-template-columns:1fr 1fr;gap:14px 16px;margin-bottom:24px;font-size:15px;line-height:1.35}.papers li b{font-size:17px}.hatch{height:24px}
+.rgrid,.qgrid{display:flex;flex-direction:column;align-items:stretch}
+.dock{order:-1}.big{font-size:min(10.5vw,48px);white-space:nowrap;margin:.3em 0 .4em;line-height:1}.big br{display:none}.r0 blockquote{font-size:18px}
+.dock{border-width:10px;padding:22px 16px}.two{grid-template-columns:1fr}.picks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}.pick{grid-column:span 3}.pick span{padding:17px 4px;height:100%;text-align:center;font-size:min(3.55vw,14.5px);letter-spacing:-.015em}
+.fgrid{display:flex;flex-direction:column;align-items:stretch;gap:26px}.flogo{order:9}.fserv,.foot address,.abn{margin:0}.fserv{column-gap:20px}.fserv a{padding:7px 0}
+.callbar{position:fixed;left:0;right:0;bottom:0;z-index:24;height:calc(64px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--y);display:grid;grid-template-columns:1.62fr 1fr}
+.callbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#000;text-decoration:none;font-weight:700;font-size:13px;line-height:1}
+.callbar b{font-weight:900;font-stretch:116%;font-size:22px;letter-spacing:-.02em}
+.callbar .fq{background:var(--k);color:var(--y);font-weight:900;font-stretch:108%;font-size:17px}
+.form select{font-size:16px;padding-left:12px;padding-right:32px;background-position:calc(100% - 12px) 50%;letter-spacing:-.015em}
+.t1{bottom:calc(60% + 3px)}.t2{top:calc(40% + 3px)}
+.fmid{order:0}.farea{font-size:16px}
+.why{width:calc(100vw - 20px);max-height:calc(100dvh - 24px)}.whyin{padding:18px 16px 24px}.why h2{font-size:27px}.ba{grid-template-columns:1fr;margin:18px 0}.ba>div{padding:16px 16px 18px!important}.ba b{font-size:64px}.now{clip-path:polygon(0 0,calc(50% - 22px) 0,50% 18px,calc(50% + 22px) 0,100% 0,100% 100%,0 100%);padding-top:28px!important}
+.why p{font-size:16px}.prow li{grid-template-columns:minmax(0,1fr) 64px;gap:2px 12px}.prow span{grid-column:1;grid-row:2;font-size:14.5px}.prow b{grid-column:2;grid-row:1}.prow i{grid-column:2;grid-row:2;font-size:13px;text-align:right}
+}
+@media(max-width:760px) and (max-height:740px){
+.hero{--ap:176px;min-height:540px}.hrev{display:none}.headline{padding-top:9px}h1{font-size:12.6vw;line-height:.9}h1 small{font-size:14px;margin-top:.5em}.start{padding-top:10px}.pl{height:40px}.ask p{margin-bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+/* ---- inner pages ---- */
+.oph{position:relative;height:clamp(280px,min(31vw,56vh),660px);overflow:hidden;background:#555}
+.oph picture,.oph img{display:block;width:100%;height:100%}.oph img{object-fit:cover;object-position:var(--pos)}
+.oph figcaption{position:absolute;right:0;bottom:0;background:var(--clean);color:var(--k);font-size:15px;font-weight:700;padding:9px 16px 7px 14px}
+.open h1{font-size:clamp(38px,4.75vw,92px);line-height:.95;letter-spacing:-.035em;text-wrap:balance}
+.long h1{font-size:clamp(36px,3.9vw,76px)}.ofloor{position:relative}.ofloor>.wrap{z-index:1;padding-top:18px;padding-bottom:clamp(26px,2.6vw,46px)}
+.crumb{font-size:15px;font-weight:600;margin-bottom:clamp(12px,1.3vw,22px)}.crumb a{padding:6px 0;display:inline-block;text-underline-offset:4px}
+.ohead{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:var(--gap);align-items:end}
+.line{font-size:clamp(20px,1.85vw,34px);line-height:1.2;font-weight:700;color:var(--k);margin-top:.65em}
+.olead p{font-size:1.08em;max-width:36em}.olead .btn,.stext .btn,.wh .btn{display:inline-block;margin-top:1.1em;text-decoration:none}
+.marks{margin-top:1.1em}.marks li{position:relative;padding:.42em 0 .42em 46px;font-weight:600;color:var(--k);max-width:34em}
+.marks li:before{content:"";position:absolute;left:0;top:.72em;width:28px;height:.82em;background:var(--y)}
+.marks+p,.say .marks+p{margin-top:1.1em}
+.scene .own+p,.scene .rev{max-width:36em}
+.tallpic{min-height:clamp(540px,40vw,760px)}
+.qa .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:var(--gap)}.qa{padding:clamp(4px,1vw,16px) 0}
+.qa details:first-child summary{padding-top:4px}.qa details:first-child summary:after{top:17px}
+.also{display:flex;flex-wrap:wrap;gap:4px 40px;align-items:baseline;margin-bottom:clamp(26px,3vw,52px)}.also p{font-weight:700;color:var(--k)}.also .go{margin:0}
+.bigrev{border-top:10px solid var(--y);padding-top:1.1em}.bigrev blockquote{font-size:clamp(19px,1.5vw,28px);line-height:1.38;font-weight:600;color:var(--k);max-width:33em}.bigrev p+p{margin-top:.7em}.bigrev figcaption{margin-top:.9em;font-weight:700;color:var(--k);font-size:.9em}
+.beside .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap);align-items:start}.beside h2{margin-bottom:.5em}.beside{padding:clamp(4px,1vw,16px) 0}
+.pair{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--y);border-block:10px solid var(--y)}
+.pair figure{position:relative;overflow:hidden;aspect-ratio:1.86}.pair img,.pair picture{display:block;width:100%;height:100%;object-fit:cover}
+.pair figcaption{position:absolute;left:0;bottom:0;background:var(--y);color:#000;font-weight:900;padding:8px 14px 2px}
+.outside .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--gap);align-items:end;padding-bottom:clamp(20px,2vw,34px)}.outside p{font-size:1.14em;font-weight:600}
+
+/* sweeping: each row is a swept pass with the dust still lying between them */
+.track>.wrap{z-index:1}.track>.wipe{z-index:0}.track h2{margin-bottom:clamp(18px,1.8vw,32px)}
+.track ul{position:relative;z-index:1;background:var(--dirt) url(../assets/img/floor-dirty-1000.webp) 50% 0/1000px;padding-block:14px;overflow:hidden}
+.track li{position:relative;margin:0 13% 12px 0;padding:clamp(10px,1.1vw,20px) var(--edge) clamp(8px,.9vw,16px);background:var(--clean) url(../assets/img/floor-clean-1000.webp) 50% 0/1000px;border-radius:0 90px 90px 0;box-shadow:0 0 12px 3px #cfceca;transition:clip-path 1.3s cubic-bezier(.3,.1,.3,1);clip-path:inset(-14px -14px -14px 0)}
+.track li:last-child{margin-bottom:0}.track li:nth-child(even){margin:0 0 12px 13%;border-radius:90px 0 0 90px;text-align:right;clip-path:inset(-14px 0 -14px -14px)}
+.track li b{font-weight:900;font-stretch:120%;font-size:clamp(34px,5.6vw,104px);line-height:1;letter-spacing:-.04em;color:var(--k)}
+.track li.wait{clip-path:inset(-14px 100% -14px 0)}.track li.wait:nth-child(even){clip-path:inset(-14px 0 -14px 100%)}
+.track ul+.wrap{padding-top:clamp(18px,1.8vw,30px)}.track ul+.wrap p{font-size:1.14em;font-weight:600;max-width:36em}
+
+/* scrubbing: dirty, wet, clean, in one strip */
+.one .wrap{padding-bottom:clamp(18px,1.7vw,30px)}.one h2{font-size:clamp(38px,4.4vw,82px);letter-spacing:-.03em}
+.sq{position:relative;z-index:1;height:clamp(190px,21vw,380px);overflow:hidden;background:var(--dirt) url(../assets/img/floor-dirty-1000.webp) 50% 0/1000px}
+.sq>i{position:absolute;top:0;bottom:0;left:0;display:block;transition:width 2s cubic-bezier(.3,.1,.3,1),left 2s cubic-bezier(.3,.1,.3,1)}
+.sq .wet{width:72%;background:linear-gradient(90deg,rgba(38,44,48,.42),rgba(52,60,66,.6)),url(../assets/img/floor-clean-1000.webp) 50% 0/1000px;border-radius:0 40% 40% 0/0 50% 50% 0}
+.sq .dry{width:34%;background:var(--clean) url(../assets/img/floor-clean-1000.webp) 50% 0/1000px}
+.sq .blade{left:calc(34% - 13px);width:26px;background:linear-gradient(90deg,#0b0b0b 0 62%,var(--y) 62%)}
+.sq .pads{left:52%;width:clamp(86px,10.4vw,190px);display:flex;flex-direction:column;justify-content:space-evenly;bottom:0}
+.sq u{display:block;width:100%;aspect-ratio:1;background:url(../assets/img/pad.webp) 50%/contain no-repeat;border-radius:50%}
+.moving .sq u{animation:spin 1.6s linear 3}.sq u+u{animation-direction:reverse!important}
+.sq.wait .wet{width:26%}.sq.wait .dry{width:0}.sq.wait .blade{left:-26px}.sq.wait .pads{left:8%}
+.zones ol{display:grid;grid-template-columns:34fr 38fr 28fr;gap:0 clamp(20px,2.4vw,44px)}.zones li{padding-top:clamp(18px,1.6vw,28px)}.zones h3,.asks h3,.places h3{font-size:clamp(22px,1.7vw,33px);margin-bottom:.45em}.zones p{max-width:27em}
+
+/* hot water: the spill */
+.spillsec>.wrap{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:var(--gap);align-items:center}
+.spill{--p:55%;position:relative;border:12px solid var(--y);overflow:hidden;aspect-ratio:1.34}
+.spill>div{position:absolute;inset:0}.spill picture,.spill img{display:block;width:100%;height:100%;object-fit:cover}
+.spill .sb{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.spill>b{position:absolute;bottom:0;background:var(--y);color:#000;font-weight:900;padding:8px 14px 2px;pointer-events:none}.lb{left:0}.la{right:0}
+.grip{position:absolute;top:0;bottom:0;left:var(--p);width:12px;margin-left:-6px;background:var(--y);pointer-events:none}
+.grip:after{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px;background:var(--y) linear-gradient(90deg,transparent 0 0);clip-path:polygon(0 50%,34% 14%,34% 34%,66% 34%,66% 14%,100% 50%,66% 86%,66% 66%,34% 66%,34% 86%);background:#000}
+.grip:before{content:"";position:absolute;left:50%;top:50%;width:88px;height:88px;margin:-44px;background:var(--y)}.grip{display:none}.js .grip{display:block}
+.spill input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.js .spill input{display:block}
+.spill:focus-within{outline:4px solid var(--k);outline-offset:3px}
+.stext p{margin-top:1em;max-width:32em}
+.asks ul{display:grid}
+
+/* warehouse: a floor plan in line marking */
+.planned .fh,.mixsec .fh,.scalesec .fh{align-items:end}
+.plan{display:grid;grid-template-columns:1.1fr 1.5fr 1fr;grid-template-areas:"rack open yard" "aisle open yard" "aisle walk dock";gap:12px;background:var(--y);border:12px solid var(--y)}
+.z{position:relative;display:block;background:var(--clean);padding:clamp(18px,1.6vw,30px) clamp(18px,1.6vw,30px) clamp(64px,4.6vw,84px);cursor:pointer;min-height:clamp(180px,14vw,250px)}
+.z-rack{grid-area:rack}.z-aisle{grid-area:aisle}.z-open{grid-area:open}.z-walk{grid-area:walk}.z-dock{grid-area:dock}.z-yard{grid-area:yard}
+.z-walk:before{content:"";position:absolute;inset:auto 0 0;height:16px;background:repeating-linear-gradient(-45deg,var(--k) 0 12px,transparent 12px 24px)}
+.z b{display:block;font-weight:900;font-stretch:116%;font-size:clamp(23px,1.85vw,36px);line-height:1;letter-spacing:-.022em;color:var(--k);margin-bottom:.5em}.z span{display:block;max-width:28em}
+.z-open b{font-size:clamp(34px,3.7vw,72px)}
+.z input,.mix input,.ticks input{position:absolute;opacity:0;width:1px;height:1px}
+.js .z em{display:block;position:absolute;right:16px;bottom:24px;font-style:normal;font-weight:900;background:var(--k);color:#fff;padding:9px 14px 7px;font-size:16px}.z em:after{content:"Add to quote"}
+.z input:checked~em{background:var(--y);color:#000}.z input:checked~em:after{content:"Added"}
+.z:hover em{color:var(--y)}.z:hover input:checked~em{color:#000}
+.z:focus-within,.mix label:focus-within,.ticks label:focus-within{outline:4px solid var(--k);outline-offset:-2px}
+.planned .hatch{margin-top:clamp(18px,1.8vw,30px)}
+
+/* factory: what is on the floor against which machine */
+.mix{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}.mix thead th{font-weight:900;font-stretch:108%;color:var(--k);text-align:center;padding:0 4px 6px;font-size:clamp(16px,1.3vw,24px)}.mix thead td{width:44%}
+.mix tbody th{text-align:left;font-weight:900;font-stretch:112%;color:var(--k);font-size:clamp(20px,1.9vw,38px);line-height:1.05;letter-spacing:-.02em;border-top:3px solid var(--k);padding:0}
+.mix tbody td{border-top:3px solid var(--k);padding:0 5px}.mix{border-bottom:3px solid var(--k)}.mix td.y:before{content:"";display:block;height:clamp(56px,4.7vw,90px);background:var(--y)}
+.mix label{display:flex;gap:.7em;align-items:center;min-height:clamp(56px,4.7vw,90px);cursor:pointer;padding:6px 8px 6px 0}
+.js .mix em,.ticks em{display:block;flex:none;width:34px;height:34px;background:#fff;box-shadow:inset 0 0 0 4px var(--k)}
+.mix input:checked~em,.ticks input:checked~em{background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M9 18l6 6 11-14' fill='none' stroke='%23000' stroke-width='5'/%3E%3C/svg%3E") 50%/34px}
+.note{margin-top:14px;font-weight:600}
+
+/* exit cleans: the walk through list */
+.nothome p{border-left:14px solid var(--y);padding:4px 0 4px 22px;font-size:1.14em;max-width:62em;color:var(--k)}
+.walk>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:var(--gap);align-items:start}
+.wh h2{font-size:clamp(38px,4.4vw,82px)}.wh p{margin-top:1.1em;font-size:1.08em;max-width:30em}
+.ticks{display:grid;grid-template-columns:1fr 1fr;background:#fff;border:12px solid var(--k);border-top-width:44px}
+.ticks li{border-bottom:3px solid #d5d4d1}.ticks li:nth-last-child(-n+2){border-bottom:0}.ticks li:nth-child(odd){border-right:3px solid #d5d4d1}
+.ticks label{display:flex;gap:16px;padding:clamp(14px,1.3vw,24px);cursor:pointer;height:100%;position:relative}.ticks b{display:block;font-weight:900;font-stretch:110%;font-size:1.16em;line-height:1.15;color:var(--k);margin-bottom:.25em}.ticks span{line-height:1.4}
+.ticks label:hover{background:#f3f2ef}
+
+/* commercial: two machines, one ruler */
+.scale{display:flex;align-items:flex-start}.sw{width:42.857%}.sr{width:57.143%}
+.scale svg{display:block;width:100%;height:auto}.scale .rule{display:block;height:20px;margin-top:-1px;background:repeating-linear-gradient(90deg,var(--y) 0 18.5185%,var(--k) 18.5185% 37.037%)}
+.sr .rule{background:repeating-linear-gradient(90deg,var(--k) 0 13.8889%,var(--y) 13.8889% 27.7778%)}
+.scale figcaption{padding:clamp(16px,1.5vw,26px) var(--gap) 0 0}.scale h3{font-size:clamp(28px,2.9vw,56px);margin-bottom:.35em}.scale p{max-width:32em}
+.places h2{margin-bottom:.6em}.places ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,1.8vw,34px)}.places figure{aspect-ratio:1;overflow:hidden;margin-bottom:16px}.places img,.places picture{display:block;width:100%;height:100%;object-fit:cover}
+
+/* our work */
+.gal ul{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;background:var(--y);border-block:12px solid var(--y)}
+.gal .w2{grid-column:span 2}.gal a{display:block;position:relative;height:clamp(250px,24vw,460px);overflow:hidden}.gal picture,.gal img{display:block;width:100%;height:100%;object-fit:cover}.gal img{transition:transform .5s}.gal a:hover img{transform:scale(1.04)}
+.gal span{position:absolute;left:0;bottom:0;background:var(--y);color:#000;font-weight:800;padding:8px 14px 4px;font-size:16px;line-height:1.25}
+.gal a:focus-visible{outline-offset:-8px}
+.allrev .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--gap);align-items:start}.allrev .score{position:sticky;top:calc(var(--hh) + 24px)}.allrev .score p{margin-top:1em;font-weight:600}
+.cols{columns:2;column-gap:var(--gap)}.cols .rev{break-inside:avoid;border-top:10px solid var(--y);padding-top:1em;margin-bottom:clamp(28px,2.6vw,46px)}
+.allrev .score b{font-size:clamp(110px,10vw,190px)}
+
+/* contact */
+.asks h2{margin-bottom:.7em}.asks ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,1.8vw,34px)}.asks li{border-top:10px solid var(--y);padding-top:1em}
+.scam{padding-bottom:clamp(40px,4vw,70px)}.scam h2{font-size:clamp(28px,2.6vw,48px)}.scam p{margin-top:.8em;max-width:42em}
+.qcall p+p{margin-top:.5em}
+
+@media(max-width:1000px) and (min-width:761px){.plan{grid-template-columns:1fr 1fr;grid-template-areas:"rack open" "aisle open" "walk dock" "yard yard"}.ticks{grid-template-columns:1fr}.ticks li{border-right:0!important;border-bottom:3px solid #d5d4d1!important}.gal ul{grid-template-columns:1fr 1fr}.cols{columns:1}.asks ul{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+.oph{height:clamp(190px,29svh,280px)}.oph figcaption{font-size:13.5px;padding:7px 12px 5px}
+.open h1{font-size:min(10.4vw,46px);line-height:.94}.ofloor>.wrap{padding-top:8px;padding-bottom:14px}.crumb{margin-bottom:6px;font-size:14px}
+.ohead,.qa .wrap,.beside .wrap,.outside .wrap,.spillsec>.wrap,.walk>.wrap,.allrev .wrap{display:block}
+.line{font-size:19px;margin-top:.55em}.olead{margin-top:14px}.olead p{font-size:17px}.olead .btn{display:block;text-align:center;margin-top:16px}
+.track ul,.sq{background-image:url(../assets/img/floor-dirty-500.webp);background-size:700px}.track li,.sq .dry{background-image:url(../assets/img/floor-clean-500.webp);background-size:700px}
+.track li{margin-right:9%;padding-block:12px 9px}.track li:nth-child(even){margin-left:9%}.track li b{font-size:8.6vw}
+.one h2{font-size:10vw}.sq{height:170px}.zones ol{display:flex;flex-direction:column;gap:0}.zones li:nth-child(1){order:3}.zones li:nth-child(2){order:2}
+.stext{padding-top:20px}.stext .btn{display:block;text-align:center}.spill{border-width:9px;aspect-ratio:1.1;margin-inline:-10px}
+.pair{gap:8px;border-block-width:8px;grid-template-columns:1fr 1fr}.pair figure{aspect-ratio:.95}.outside p{margin-top:14px}
+.plan{grid-template-columns:1fr 1fr;grid-template-areas:"open open" "rack aisle" "walk dock" "yard yard";gap:8px;border-width:8px;margin-inline:-10px}.z{padding:14px 12px 62px;min-height:0}.z span{font-size:15px;line-height:1.4}.z b{font-size:19px}.z-open b{font-size:32px}.js .z em{left:12px;right:auto;bottom:16px;font-size:14px;padding:8px 10px 6px}.js .z-walk em{bottom:22px}.z-walk:before{height:12px}
+.planned .fh h2,.mixsec .fh h2,.scalesec .fh h2{font-size:11.4vw}
+.mix{margin-inline:-10px;width:calc(100% + 20px)}.mix thead th{font-size:12px;letter-spacing:-.02em;font-stretch:100%;padding:0 1px 4px}.mix tbody th{font-size:16px}.mix thead td{width:43%}.mix tbody td{padding:0 2px}.mix label{gap:9px}.js .mix em{width:26px;height:26px;box-shadow:inset 0 0 0 3px var(--k);background-size:26px!important}
+.nothome p{padding-left:16px;font-size:16.5px;border-left-width:10px}
+.ticks{grid-template-columns:1fr;border-width:28px 8px 8px;margin:22px -10px 0}.ticks li{border-right:0!important;border-bottom:3px solid #d5d4d1!important}.ticks li:last-child{border-bottom:0!important}.ticks label{padding:12px}.wh .btn{display:none!important}
+.scale{margin-inline:-10px}.scale .rule{height:12px}.scale p{font-size:15px;line-height:1.42}.scale h3{font-size:21px}.scale figcaption{padding-right:12px;padding-left:10px}
+.places ul{grid-template-columns:1fr 1fr}.places li:last-child{grid-column:1/-1}.places li:last-child figure{aspect-ratio:1.5}.places p{font-size:15.5px;line-height:1.4}.places figure{margin-bottom:10px}.places h3{font-size:20px}
+.gal ul{grid-template-columns:1fr 1fr;gap:8px;border-block-width:8px}.gal a{height:52vw}.gal .w2 a{height:58vw}.gal span{font-size:13.5px;padding:6px 9px 3px}
+.allrev .score{position:static;margin-bottom:24px}.cols{columns:1}
+.asks ul{grid-template-columns:1fr 1fr;gap:18px 14px}.asks p{font-size:15.5px;line-height:1.4}
+.bigrev{margin-top:26px}.bigrev blockquote{font-size:18px}.also{gap:2px 24px;margin-bottom:22px}.also p{width:100%}
+.tallpic .shot{aspect-ratio:1.16}.qa h2{margin-bottom:18px}
+}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Warehouse cleaning", "description": "Warehouse sweeping and scrubbing in Adelaide, in the aisles, on the docks and out in the yard. Fixed price in writing. Call 1300 479 337.", "url": "https://sweepscrub.com.au/warehouse-cleaning-adelaide", "areaServed": ["Adelaide", "Regional South Australia"], "provider": {"@type": "LocalBusiness", "name": "Sweep Scrub", "telephone": "+611300479337", "address": {"@type": "PostalAddress", "streetAddress": "89 Ninth Ave", "addressLocality": "Woodville North", "addressRegion": "SA", "postalCode": "5012", "addressCountry": "AU"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sweepscrub.com.au/"}, {"@type": "ListItem", "position": 2, "name": "Warehouse cleaning", "item": "https://sweepscrub.com.au/warehouse-cleaning-adelaide"}]}]}</script></head><body>
+<a class="skip" href="#main">Skip to the page</a><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="pd123" vector-effect="non-scaling-stroke" d="M.0140 1.400L.0140 1.000L.0141 .959L.0147 .919L.0156 .878L.0130 .838L.0157 .797L.0142 .756L.0160 .716L.0156 .675L.0142 .634L.0132 .594L.0124 .553L.0143 .512L.0124 .472L.0130 .431L.0117 .391L.0129 .350L.0147 .328L.0141 .306L.0139 .284L.0141 .262L.0138 .241L.0117 .219L.0095 .197L.0089 .175L.0082 .153L.0072 .131L.0066 .109L.0059 .087L.0059 .066L.0050 .044L.0039 .022L.0040 .000L.0040 -.400L.9960 -.400L.9960 .000L.9962 .022L.9963 .044L.9953 .066L.9950 .087L.9944 .109L.9935 .131L.9914 .153L.9920 .175L.9911 .197L.9908 .219L.9899 .241L.9888 .262L.9878 .284L.9860 .306L.9849 .328L.9830 .350L.9846 .391L.9849 .431L.9864 .472L.9858 .512L.9846 .553L.9856 .594L.9871 .634L.9880 .675L.9873 .716L.9875 .756L.9859 .797L.9858 .838L.9865 .878L.9856 .919L.9857 .959L.9860 1.000L.9860 1.400Z"/><clipPath id="d123" clipPathUnits="objectBoundingBox"><use href="#pd123"/></clipPath><path id="pm124" vector-effect="non-scaling-stroke" d="M.0280 1.400L.0280 1.000L.0309 .857L.0207 .714L.0247 .571L.0306 .429L.0227 .286L.0140 .143L.0200 .000L.0200 -.400L.9800 -.400L.9800 .000L.9759 .143L.9796 .286L.9810 .429L.9696 .571L.9688 .714L.9818 .857L.9720 1.000L.9720 1.400Z"/><clipPath id="m124" clipPathUnits="objectBoundingBox"><use href="#pm124"/></clipPath><path id="pd125" vector-effect="non-scaling-stroke" d="M.0140 1.400L.0140 1.000L.0144 .983L.0157 .967L.0178 .950L.0209 .933L.0247 .917L.0292 .900L.0335 .883L.0377 .867L.0437 .850L.0506 .833L.0583 .817L.0666 .800L.0740 .783L.0810 .767L.0876 .750L.0966 .733L.1046 .717L.1104 .700L.1171 .683L.1228 .667L.1280 .650L.1354 .633L.1409 .617L.1452 .600L.1490 .583L.1537 .567L.1571 .550L.1591 .533L.1603 .517L.1597 .500L.1587 .483L.1568 .467L.1547 .450L.1518 .433L.1475 .417L.1425 .400L.1369 .383L.1325 .367L.1283 .350L.1223 .333L.1157 .317L.1088 .300L.1015 .283L.0940 .267L.0873 .250L.0800 .233L.0717 .217L.0641 .200L.0584 .183L.0522 .167L.0481 .150L.0417 .133L.0354 .117L.0299 .100L.0255 .083L.0226 .067L.0190 .050L.0160 .033L.0143 .017L.0140 .000L.0140 -.400L.9860 -.400L.9860 .000L.9854 .017L.9845 .033L.9832 .050L.9816 .067L.9796 .083L.9762 .100L.9734 .117L.9723 .133L.9694 .150L.9661 .167L.9623 .183L.9574 .200L.9522 .217L.9478 .233L.9448 .250L.9389 .267L.9345 .283L.9292 .300L.9265 .317L.9230 .333L.9193 .350L.9163 .367L.9118 .383L.9087 .400L.9065 .417L.9039 .433L.9017 .450L.8997 .467L.8975 .483L.8968 .500L.8977 .517L.9002 .533L.9011 .550L.9037 .567L.9054 .583L.9085 .600L.9130 .617L.9169 .633L.9192 .650L.9224 .667L.9251 .683L.9292 .700L.9352 .717L.9400 .733L.9429 .750L.9485 .767L.9534 .783L.9580 .800L.9628 .817L.9668 .833L.9685 .850L.9715 .867L.9746 .883L.9772 .900L.9795 .917L.9812 .933L.9832 .950L.9847 .967L.9856 .983L.9860 1.000L.9860 1.400Z"/><clipPath id="d125" clipPathUnits="objectBoundingBox"><use href="#pd125"/></clipPath><path id="pm126" vector-effect="non-scaling-stroke" d="M.0280 1.400L.0280 1.000L.0308 .964L.0365 .927L.0497 .891L.0717 .855L.0936 .819L.1197 .782L.1389 .746L.1595 .710L.1882 .674L.2111 .637L.2388 .601L.2605 .565L.2762 .529L.2912 .492L.2961 .456L.3022 .420L.3031 .394L.2963 .367L.2832 .341L.2678 .315L.2429 .289L.2159 .263L.1925 .236L.1693 .210L.1412 .184L.1130 .158L.0898 .131L.0664 .105L.0458 .079L.0339 .052L.0279 .026L.0280 .000L.0280 -.400L.9720 -.400L.9720 .000L.9690 .060L.9735 .120L.9700 .180L.9708 .240L.9796 .300L.9756 .360L.9708 .420L.9726 .503L.9679 .586L.9711 .669L.9782 .751L.9729 .834L.9734 .917L.9720 1.000L.9720 1.400Z"/><clipPath id="m126" clipPathUnits="objectBoundingBox"><use href="#pm126"/></clipPath><path id="pd127" vector-effect="non-scaling-stroke" d="M.0140 1.400L.0140 1.000L.0146 .938L.0136 .875L.0134 .812L.0134 .750L.0121 .688L.0128 .625L.0159 .562L.0142 .500L.0143 .438L.0164 .375L.0149 .312L.0126 .250L.0126 .188L.0147 .125L.0130 .062L.0140 .000L.0140 -.400L.9860 -.400L.9860 .000L.9861 .062L.9865 .125L.9851 .188L.9843 .250L.9841 .312L.9864 .375L.9869 .438L.9876 .500L.9861 .562L.9878 .625L.9858 .688L.9837 .750L.9860 .812L.9855 .875L.9853 .938L.9860 1.000L.9860 1.400Z"/><clipPath id="d127" clipPathUnits="objectBoundingBox"><use href="#pd127"/></clipPath><path id="pm128" vector-effect="non-scaling-stroke" d="M.0280 1.400L.0280 1.000L.0322 .857L.0225 .714L.0270 .571L.0340 .429L.0273 .286L.0226 .143L.0280 .000L.0280 -.400L.9720 -.400L.9720 .000L.9747 .143L.9679 .286L.9684 .429L.9775 .571L.9736 .714L.9694 .857L.9720 1.000L.9720 1.400Z"/><clipPath id="m128" clipPathUnits="objectBoundingBox"><use href="#pm128"/></clipPath><path id="pd129" vector-effect="non-scaling-stroke" d="M.4750 1.400L.4750 1.000L.4745 .967L.4715 .933L.4661 .900L.4572 .867L.4463 .833L.4314 .800L.4142 .767L.3981 .733L.3782 .700L.3585 .667L.3387 .633L.3160 .600L.2934 .567L.2692 .533L.2441 .500L.2223 .467L.1986 .433L.1742 .400L.1531 .367L.1288 .333L.1070 .300L.0887 .267L.0702 .233L.0554 .200L.0431 .167L.0303 .133L.0221 .100L.0167 .067L.0141 .033L.0140 .000L.0140 -.400L.9860 -.400L.9860 .000L.9861 .062L.9845 .125L.9853 .188L.9860 .250L.9864 .312L.9887 .375L.9901 .438L.9904 .500L.9897 .562L.9892 .625L.9906 .688L.9881 .750L.9871 .812L.9903 .875L.9903 .938L.9900 1.000L.9900 1.400Z"/><clipPath id="d129" clipPathUnits="objectBoundingBox"><use href="#pd129"/></clipPath><path id="pm130" vector-effect="non-scaling-stroke" d="M.0280 1.400L.0280 1.000L.0312 .926L.0250 .851L.0287 .777L.0358 .703L.0267 .629L.0254 .554L.0259 .480L.0226 .411L.0310 .343L.0346 .274L.0262 .206L.0333 .137L.0311 .069L.0280 .000L.0280 -.400L.9720 -.400L.9720 .000L.9697 .030L.9592 .060L.9424 .090L.9184 .120L.8925 .150L.8478 .180L.8093 .210L.7664 .240L.7263 .270L.6833 .300L.6555 .330L.6193 .360L.5872 .390L.5667 .420L.5554 .450L.5505 .480L.5612 .512L.5724 .545L.5933 .578L.6242 .610L.6513 .642L.6875 .675L.7292 .708L.7720 .740L.8101 .772L.8553 .805L.8824 .838L.9099 .870L.9378 .902L.9574 .935L.9692 .968L.9720 1.000L.9720 1.400Z"/><clipPath id="m130" clipPathUnits="objectBoundingBox"><use href="#pm130"/></clipPath><path id="pd131" vector-effect="non-scaling-stroke" d="M.4750 1.400L.4750 1.000L.4758 .938L.4764 .875L.4747 .812L.4743 .750L.4724 .688L.4733 .625L.4752 .562L.4754 .500L.4754 .438L.4778 .375L.4756 .312L.4735 .250L.4758 .188L.4744 .125L.4735 .062L.4750 .000L.4750 -.400L.9900 -.400L.9900 .000L.9896 .062L.9913 .125L.9932 .188L.9903 .250L.9889 .312L.9897 .375L.9883 .438L.9883 .500L.9904 .562L.9902 .625L.9901 .688L.9910 .750L.9908 .812L.9908 .875L.9891 .938L.9900 1.000L.9900 1.400Z"/><clipPath id="d131" clipPathUnits="objectBoundingBox"><use href="#pd131"/></clipPath><path id="pm132" vector-effect="non-scaling-stroke" d="M.0280 1.400L.0280 1.000L.0348 .857L.0267 .714L.0250 .571L.0269 .429L.0256 .286L.0318 .143L.0280 .000L.0280 -.400L.9720 -.400L.9720 .000L.9670 .143L.9692 .286L.9741 .429L.9769 .571L.9672 .714L.9753 .857L.9720 1.000L.9720 1.400Z"/><clipPath id="m132" clipPathUnits="objectBoundingBox"><use href="#pm132"/></clipPath><path id="pd133" vector-effect="non-scaling-stroke" d="M.0200 1.400L.0200 1.000L.0208 .967L.0206 .933L.0199 .900L.0199 .867L.0199 .833L.0200 .800L.0205 .767L.0187 .733L.0181 .700L.0182 .667L.0189 .633L.0285 .600L.0427 .567L.0625 .533L.0881 .500L.1157 .467L.1471 .433L.1844 .400L.2191 .367L.2570 .333L.2928 .300L.3262 .267L.3591 .233L.3902 .200L.4171 .167L.4414 .133L.4581 .100L.4696 .067L.4749 .033L.4750 .000L.4750 -.400L.9900 -.400L.9900 .000L.9901 .033L.9903 .067L.9912 .100L.9902 .133L.9902 .167L.9911 .200L.9885 .233L.9823 .267L.9742 .300L.9574 .333L.9400 .367L.9211 .400L.8983 .433L.8752 .467L.8509 .500L.8230 .533L.7965 .567L.7686 .600L.7407 .633L.7167 .667L.6913 .700L.6662 .733L.6421 .767L.6192 .800L.5989 .833L.5845 .867L.5699 .900L.5591 .933L.5526 .967L.5500 1.000L.5500 1.400Z"/><clipPath id="d133" clipPathUnits="objectBoundingBox"><use href="#pd133"/></clipPath><path id="pm134" vector-effect="non-scaling-stroke" d="M.0280 1.400L.0280 1.000L.0285 .909L.0332 .817L.0379 .726L.0249 .634L.0318 .543L.0221 .451L.0330 .360L.0289 .309L.0326 .257L.0268 .206L.0357 .154L.0296 .103L.0284 .051L.0280 .000L.0280 -.400L.9720 -.400L.9720 .000L.9695 .022L.9639 .045L.9522 .068L.9327 .090L.9099 .112L.8860 .135L.8608 .158L.8335 .180L.8069 .202L.7854 .225L.7646 .247L.7450 .270L.7245 .292L.7174 .315L.7093 .337L.7035 .360L.7002 .400L.7096 .440L.7186 .480L.7423 .520L.7553 .560L.7771 .600L.8016 .640L.8338 .680L.8654 .720L.8869 .760L.9166 .800L.9308 .840L.9542 .880L.9693 .920L.9722 .960L.9720 1.000L.9720 1.400Z"/><clipPath id="m134" clipPathUnits="objectBoundingBox"><use href="#pm134"/></clipPath><path id="pd135" vector-effect="non-scaling-stroke" d="M.0200 1.400L.0200 1.000L.0199 .938L.0214 .875L.0231 .812L.0200 .750L.0186 .688L.0199 .625L.0182 .562L.0178 .500L.0206 .438L.0205 .375L.0206 .312L.0216 .250L.0208 .188L.0194 .125L.0191 .062L.0200 .000L.0200 -.400L.5500 -.400L.5500 .000L.5506 .062L.5531 .125L.5494 .188L.5487 .250L.5510 .312L.5474 .375L.5480 .438L.5509 .500L.5507 .562L.5500 .625L.5520 .688L.5508 .750L.5495 .812L.5482 .875L.5493 .938L.5500 1.000L.5500 1.400Z"/><clipPath id="d135" clipPathUnits="objectBoundingBox"><use href="#pd135"/></clipPath><path id="pm136" vector-effect="non-scaling-stroke" d="M.0280 1.400L.0280 1.000L.0271 .857L.0249 .714L.0316 .571L.0289 .429L.0303 .286L.0237 .143L.0280 .000L.0280 -.400L.9720 -.400L.9720 .000L.9679 .143L.9778 .286L.9728 .429L.9742 .571L.9673 .714L.9766 .857L.9720 1.000L.9720 1.400Z"/><clipPath id="m136" clipPathUnits="objectBoundingBox"><use href="#pm136"/></clipPath><path id="pd137" vector-effect="non-scaling-stroke" d="M.0140 1.400L.0140 1.000L.0130 .938L.0168 .875L.0161 .812L.0151 .750L.0172 .688L.0182 .625L.0160 .562L.0172 .500L.0194 .438L.0198 .375L.0211 .312L.0212 .250L.0211 .188L.0201 .125L.0195 .062L.0200 .000L.0200 -.400L.5500 -.400L.5500 .000L.5522 .033L.5558 .067L.5621 .100L.5721 .133L.5826 .167L.5958 .200L.6110 .233L.6246 .267L.6421 .300L.6617 .333L.6806 .367L.7044 .400L.7257 .433L.7452 .467L.7685 .500L.7898 .533L.8113 .567L.8343 .600L.8553 .633L.8749 .667L.8929 .700L.9086 .733L.9243 .767L.9412 .800L.9534 .833L.9655 .867L.9732 .900L.9794 .933L.9844 .967L.9860 1.000L.9860 1.400Z"/><clipPath id="d137" clipPathUnits="objectBoundingBox"><use href="#pd137"/></clipPath><path id="pm138" vector-effect="non-scaling-stroke" d="M.0280 1.400L.0280 1.000L.0281 .960L.0312 .920L.0351 .880L.0409 .840L.0563 .800L.0722 .760L.0923 .720L.0986 .680L.1097 .640L.1191 .600L.1335 .560L.1473 .520L.1495 .480L.1528 .440L.1498 .400L.1549 .360L.1592 .337L.1538 .315L.1501 .292L.1411 .270L.1355 .247L.1201 .225L.1066 .202L.0937 .180L.0825 .158L.0725 .135L.0609 .112L.0511 .090L.0433 .068L.0351 .045L.0288 .022L.0280 .000L.0280 -.400L.9720 -.400L.9720 .000L.9698 .051L.9689 .103L.9738 .154L.9757 .206L.9771 .257L.9696 .309L.9770 .360L.9720 .451L.9677 .543L.9702 .634L.9698 .726L.9786 .817L.9744 .909L.9720 1.000L.9720 1.400Z"/><clipPath id="m138" clipPathUnits="objectBoundingBox"><use href="#pm138"/></clipPath><path id="pd139" vector-effect="non-scaling-stroke" d="M.0140 1.400L.0140 1.000L.0135 .938L.0132 .875L.0138 .812L.0126 .750L.0131 .688L.0163 .625L.0155 .562L.0144 .500L.0154 .438L.0137 .375L.0117 .312L.0126 .250L.0150 .188L.0124 .125L.0142 .062L.0140 .000L.0140 -.400L.9860 -.400L.9860 .000L.9859 .062L.9866 .125L.9841 .188L.9837 .250L.9856 .312L.9867 .375L.9868 .438L.9868 .500L.9866 .562L.9876 .625L.9842 .688L.9837 .750L.9865 .812L.9841 .875L.9857 .938L.9860 1.000L.9860 1.400Z"/><clipPath id="d139" clipPathUnits="objectBoundingBox"><use href="#pd139"/></clipPath><path id="pm140" vector-effect="non-scaling-stroke" d="M.0280 1.400L.0280 1.000L.0265 .857L.0242 .714L.0300 .571L.0285 .429L.0319 .286L.0191 .143L.0280 .000L.0280 -.400L.9720 -.400L.9720 .000L.9806 .143L.9646 .286L.9701 .429L.9770 .571L.9745 .714L.9661 .857L.9720 1.000L.9720 1.400Z"/><clipPath id="m140" clipPathUnits="objectBoundingBox"><use href="#pm140"/></clipPath><path id="pd141" vector-effect="non-scaling-stroke" d="M.0140 1.400L.0140 1.000L.0141 .969L.0143 .938L.0158 .906L.0155 .875L.0145 .844L.0148 .812L.0149 .781L.0147 .750L.0175 .719L.0186 .688L.0179 .656L.0189 .625L.0192 .594L.0184 .562L.0211 .531L.0213 .500L.0213 .469L.0216 .438L.0197 .406L.0189 .375L.0194 .344L.0183 .312L.0177 .281L.0176 .250L.0163 .219L.0141 .188L.0144 .156L.0123 .125L.0137 .094L.0148 .062L.0144 .031L.0140 .000L.0140 -.400L.9860 -.400L.9860 .000L.9854 .017L.9829 .033L.9791 .050L.9739 .067L.9661 .083L.9573 .100L.9475 .117L.9388 .133L.9284 .150L.9174 .167L.9050 .183L.8914 .200L.8789 .217L.8658 .233L.8534 .250L.8390 .267L.8250 .283L.8114 .300L.7991 .317L.7878 .333L.7755 .350L.7657 .367L.7556 .383L.7465 .400L.7407 .417L.7347 .433L.7286 .450L.7245 .467L.7215 .483L.7206 .500L.7211 .517L.7244 .533L.7275 .550L.7331 .567L.7406 .583L.7487 .600L.7585 .617L.7693 .633L.7800 .650L.7901 .667L.8021 .683L.8139 .700L.8276 .717L.8396 .733L.8509 .750L.8634 .767L.8767 .783L.8913 .800L.9041 .817L.9161 .833L.9270 .850L.9380 .867L.9486 .883L.9578 .900L.9664 .917L.9722 .933L.9779 .950L.9823 .967L.9850 .983L.9860 1.000L.9860 1.400Z"/><clipPath id="d141" clipPathUnits="objectBoundingBox"><use href="#pd141"/></clipPath><path id="pm142" vector-effect="non-scaling-stroke" d="M.0280 1.400L.0280 1.000L.0300 .971L.0411 .943L.0594 .914L.0905 .885L.1174 .856L.1518 .828L.1898 .799L.2234 .770L.2546 .741L.2956 .713L.3342 .684L.3598 .655L.3873 .626L.4062 .598L.4113 .569L.4136 .540L.4161 .506L.4077 .473L.3937 .439L.3731 .405L.3390 .371L.3032 .338L.2623 .304L.2231 .270L.1876 .236L.1516 .203L.1145 .169L.0796 .135L.0517 .101L.0353 .068L.0291 .034L.0280 .000L.0280 -.400L.9720 -.400L.9720 .000L.9681 .077L.9700 .154L.9691 .231L.9722 .309L.9805 .386L.9733 .463L.9695 .540L.9734 .606L.9716 .671L.9621 .737L.9697 .803L.9760 .869L.9715 .934L.9720 1.000L.9720 1.400Z"/><clipPath id="m142" clipPathUnits="objectBoundingBox"><use href="#pm142"/></clipPath><path id="pd143" vector-effect="non-scaling-stroke" d="M.0140 1.400L.0140 1.000L.0136 .938L.0140 .875L.0161 .812L.0146 .750L.0141 .688L.0147 .625L.0140 .562L.0109 .500L.0133 .438L.0151 .375L.0137 .312L.0152 .250L.0165 .188L.0139 .125L.0139 .062L.0140 .000L.0140 -.400L.9860 -.400L.9860 .000L.9866 .062L.9864 .125L.9855 .188L.9877 .250L.9879 .312L.9852 .375L.9850 .438L.9855 .500L.9847 .562L.9854 .625L.9864 .688L.9870 .750L.9880 .812L.9864 .875L.9861 .938L.9860 1.000L.9860 1.400Z"/><clipPath id="d143" clipPathUnits="objectBoundingBox"><use href="#pd143"/></clipPath><path id="pm144" vector-effect="non-scaling-stroke" d="M.0280 1.400L.0280 1.000L.0263 .857L.0226 .714L.0294 .571L.0352 .429L.0213 .286L.0292 .143L.0280 .000L.0280 -.400L.9720 -.400L.9720 .000L.9648 .143L.9748 .286L.9720 .429L.9753 .571L.9697 .714L.9687 .857L.9720 1.000L.9720 1.400Z"/><clipPath id="m144" clipPathUnits="objectBoundingBox"><use href="#pm144"/></clipPath><path id="pd145" vector-effect="non-scaling-stroke" d="M-.0300 1.400L-.0300 1.000L-.0295 .967L-.0295 .933L-.0278 .900L-.0273 .867L-.0262 .833L-.0225 .800L-.0217 .767L-.0188 .733L-.0167 .700L-.0155 .667L-.0114 .633L-.0071 .600L-.0033 .567L.0015 .533L.0049 .500L.0058 .467L.0082 .433L.0116 .400L.0133 .367L.0159 .333L.0143 .300L.0135 .267L.0129 .233L.0126 .200L.0127 .167L.0133 .133L.0131 .100L.0135 .067L.0139 .033L.0140 .000L.0140 -.400L.9860 -.400L.9860 .000L.9864 .033L.9875 .067L.9899 .100L.9917 .133L.9920 .167L.9952 .200L.9955 .233L.9985 .267L1.0029 .300L1.0054 .333L1.0076 .367L1.0101 .400L1.0128 .433L1.0161 .467L1.0208 .500L1.0229 .533L1.0269 .567L1.0283 .600L1.0281 .633L1.0297 .667L1.0300 .700L1.0313 .733L1.0316 .767L1.0300 .800L1.0292 .833L1.0285 .867L1.0284 .900L1.0292 .933L1.0299 .967L1.0300 1.000L1.0300 1.400Z"/><clipPath id="d145" clipPathUnits="objectBoundingBox"><use href="#pd145"/></clipPath><path id="pm146" vector-effect="non-scaling-stroke" d="M.0280 1.400L.0280 1.000L.0277 .964L.0344 .927L.0528 .891L.0713 .855L.0859 .819L.1129 .782L.1383 .746L.1682 .710L.2007 .674L.2178 .637L.2418 .601L.2574 .565L.2691 .529L.2901 .492L.2980 .456L.2967 .420L.2991 .394L.2857 .367L.2715 .341L.2595 .315L.2421 .289L.2203 .263L.1970 .236L.1745 .210L.1411 .184L.1131 .158L.0880 .131L.0672 .105L.0473 .079L.0374 .052L.0302 .026L.0280 .000L.0280 -.400L.9720 -.400L.9720 .000L.9707 .060L.9657 .120L.9732 .180L.9764 .240L.9680 .300L.9783 .360L.9801 .420L.9692 .503L.9657 .586L.9707 .669L.9668 .751L.9751 .834L.9751 .917L.9720 1.000L.9720 1.400Z"/><clipPath id="m146" clipPathUnits="objectBoundingBox"><use href="#pm146"/></clipPath><path id="pd147" vector-effect="non-scaling-stroke" d="M-.0300 1.400L-.0300 1.000L-.0291 .938L-.0320 .875L-.0326 .812L-.0293 .750L-.0307 .688L-.0305 .625L-.0282 .562L-.0287 .500L-.0297 .438L-.0304 .375L-.0312 .312L-.0310 .250L-.0310 .188L-.0318 .125L-.0293 .062L-.0300 .000L-.0300 -.400L1.0300 -.400L1.0300 .000L1.0306 .062L1.0296 .125L1.0279 .188L1.0295 .250L1.0296 .312L1.0286 .375L1.0315 .438L1.0318 .500L1.0304 .562L1.0305 .625L1.0312 .688L1.0286 .750L1.0277 .812L1.0303 .875L1.0298 .938L1.0300 1.000L1.0300 1.400Z"/><clipPath id="d147" clipPathUnits="objectBoundingBox"><use href="#pd147"/></clipPath><path id="pm148" vector-effect="non-scaling-stroke" d="M.0000 1.400L.0000 1.000L.0000 .938L.0000 .875L.0000 .812L.0000 .750L.0000 .688L.0000 .625L.0000 .562L.0000 .500L.0000 .438L.0000 .375L.0000 .312L.0000 .250L.0000 .188L.0000 .125L.0000 .062L.0000 .000L.0000 -.400L1.0000 -.400L1.0000 .000L1.0000 .062L1.0000 .125L1.0000 .188L1.0000 .250L1.0000 .312L1.0000 .375L1.0000 .438L1.0000 .500L1.0000 .562L1.0000 .625L1.0000 .688L1.0000 .750L1.0000 .812L1.0000 .875L1.0000 .938L1.0000 1.000L1.0000 1.400Z"/><clipPath id="m148" clipPathUnits="objectBoundingBox"><use href="#pm148"/></clipPath></defs></svg><header class="top"><div class="wrap bar">
+<nav class="nav" aria-label="Main"><a href="../#services">Services</a><a href="../our-work/">Our work</a><a href="../#questions">Questions</a><a href="../contact-us/">Contact</a></nav>
+<a class="logo" href="../"><picture><source media="(max-width:760px)" srcset="../assets/logo.svg" width="836" height="374"><img src="../assets/logo-stripes.svg" width="24836" height="372" alt="Sweep Scrub, 1300 4 SWEEP"></picture></a>
+<a class="ring" href="tel:1300479337"><span>Got Dust? Call Us!</span><b>1300 479 337</b></a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="sheet">Menu</button></div>
+<nav class="sheet" id="sheet" aria-label="Menu" hidden><a href="../industrial-sweeping/">Industrial sweeping</a><a href="../industrial-scrubbing/">Industrial scrubbing</a><a href="../pressure-washing/">Hot water pressure cleaning</a><a href="../warehouse-cleaning-adelaide/">Warehouse cleaning</a><a href="../factory-cleaning-adelaide/">Factory cleaning</a><a href="../bond-cleaning/">Exit cleans</a><a href="../commercial-cleaning/">Commercial floors</a><a href="../our-work/">Our work and reviews</a><a href="../contact-us/">Contact</a><a class="sq1" href="#form">Get a free quote</a></nav></header><main id="main"><section class="open"><figure class="oph" style="--pos:40% 63%"><picture><source type="image/avif" srcset="../assets/img/warehouse-640.avif 640w, ../assets/img/warehouse-1100.avif 1100w, ../assets/img/warehouse-2045.avif 2045w" sizes="100vw"><img src="../assets/img/warehouse-1100.webp" srcset="../assets/img/warehouse-640.webp 640w, ../assets/img/warehouse-1100.webp 1100w, ../assets/img/warehouse-2045.webp 2045w" sizes="100vw" width="2045" height="1260" alt="A Sweep Scrub ride-on scrubber working between racking in a full warehouse" fetchpriority="high"></picture><figcaption>Scrubbing between the racking</figcaption></figure>
+<div class="ofloor"><div class="wipe" aria-hidden="true"><div class="lane d" style="clip-path:url(#d123)"></div><svg class="soft d" viewBox="0 0 1 1" preserveAspectRatio="none"><use class="s1" href="#pd123"/><use class="s2" href="#pd123"/><use class="s3" href="#pd123"/><use class="s4" href="#pd123"/><use class="s5" href="#pd123"/><use class="s6" href="#pd123"/><use class="s7" href="#pd123"/><use class="s8" href="#pd123"/></svg><div class="lane m" style="clip-path:url(#m124)"></div><svg class="soft m" viewBox="0 0 1 1" preserveAspectRatio="none"><use class="s1" href="#pm124"/><use class="s2" href="#pm124"/><use class="s3" href="#pm124"/><use class="s4" href="#pm124"/><use class="s5" href="#pm124"/><use class="s6" href="#pm124"/><use class="s7" href="#pm124"/><use class="s8" href="#pm124"/></svg></div><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Warehouse cleaning</span></nav>
+<div class="ohead"><div><h1>Warehouse floor cleaning in Adelaide</h1><p class="line">We go where the forklifts go.</p></div><div class="olead"><p>Forklifts and pallet jacks grind dust and dirt into the floor all day. We sweep and scrub storage sheds, freight depots and distribution centres, full or empty.</p><a class="btn" href="#form">Get a free quote</a></div></div></div></div></section><div class="turn go-r" style="--k:0.8"><div class="wipe" aria-hidden="true"><div class="lane d" style="clip-path:url(#d125)"></div><svg class="soft d" viewBox="0 0 1 1" preserveAspectRatio="none"><use class="s1" href="#pd125"/><use class="s2" href="#pd125"/><use class="s3" href="#pd125"/><use class="s4" href="#pd125"/><use class="s5" href="#pd125"/><use class="s6" href="#pd125"/><use class="s7" href="#pd125"/><use class="s8" href="#pd125"/></svg><div class="lane m" style="clip-path:url(#m126)"></div><svg class="soft m" viewBox="0 0 1 1" preserveAspectRatio="none"><use class="s1" href="#pm126"/><use class="s2" href="#pm126"/><use class="s3" href="#pm126"/><use class="s4" href="#pm126"/><use class="s5" href="#pm126"/><use class="s6" href="#pm126"/><use class="s7" href="#pm126"/><use class="s8" href="#pm126"/></svg></div></div><section class="planned"><div class="wipe" aria-hidden="true"><div class="lane d" style="clip-path:url(#d127)"></div><svg class="soft d" viewBox="0 0 1 1" preserveAspectRatio="none"><use class="s1" href="#pd127"/><use class="s2" href="#pd127"/><use class="s3" href="#pd127"/><use class="s4" href="#pd127"/><use class="s5" href="#pd127"/><use class="s6" href="#pd127"/><use class="s7" href="#pd127"/><use class="s8" href="#pd127"/></svg><div class="lane m" style="clip-path:url(#m128)"></div><svg class="soft m" viewBox="0 0 1 1" preserveAspectRatio="none"><use class="s1" href="#pm128"/><use class="s2" href="#pm128"/><use class="s3" href="#pm128"/><use class="s4" href="#pm128"/><use class="s5" href="#pm128"/><use class="s6" href="#pm128"/><use class="s7" href="#pm128"/><use class="s8" href="#pm128"/></svg></div><div class="wrap"><div class="fh"><h2>Your warehouse, area by area</h2><p><span class="jsonly">Tick the areas you want cleaned. They go straight into your quote below. </span>Have all of it done, or only the parts that need it.</p></div><div class="plan"><label class="z z-rack"><input type="checkbox" name="pick" value="Up high" data-pick form="none"><b>Up high</b><span>Dust on ledges, beams and the top of the racking. We can do high dusting and vacuuming.</span><em class="jsonly" aria-hidden="true"></em></label><label class="z z-aisle"><input type="checkbox" name="pick" value="Racking aisles" data-pick form="none"><b>Racking aisles</b><span>Swept, then scrubbed. A small machine goes where the ride-on will not fit.</span><em class="jsonly" aria-hidden="true"></em></label><label class="z z-open"><input type="checkbox" name="pick" value="Open floor" data-pick form="none"><b>Open floor</b><span>The big clear spaces. This is where a ride-on machine earns its keep.</span><em class="jsonly" aria-hidden="true"></em></label><label class="z z-walk"><input type="checkbox" name="pick" value="Walkways" data-pick form="none"><b>Walkways</b><span>The painted paths your people use. Clean lines are easier to see.</span><em class="jsonly" aria-hidden="true"></em></label><label class="z z-dock"><input type="checkbox" name="pick" value="Loading docks" data-pick form="none"><b>Loading docks</b><span>Tyre marks, spills and whatever the trucks bring in.</span><em class="jsonly" aria-hidden="true"></em></label><label class="z z-yard"><input type="checkbox" name="pick" value="Yard" data-pick form="none"><b>Yard</b><span>Hard ground outside, swept so the dirt does not come back in.</span><em class="jsonly" aria-hidden="true"></em></label></div><div class="hatch" aria-hidden="true"></div></div></section><div class="turn go-r" style="--k:1"><div class="wipe" aria-hidden="true"><div class="lane d" style="clip-path:url(#d129)"></div><svg class="soft d" viewBox="0 0 1 1" preserveAspectRatio="none"><use class="s1" href="#pd129"/><use class="s2" href="#pd129"/><use class="s3" href="#pd129"/><use class="s4" href="#pd129"/><use class="s5" href="#pd129"/><use class="s6" href="#pd129"/><use class="s7" href="#pd129"/><use class="s8" href="#pd129"/></svg><div class="lane m" style="clip-path:url(#m130)"></div><svg class="soft m" viewBox="0 0 1 1" preserveAspectRatio="none"><use class="s1" href="#pm130"/><use class="s2" href="#pm130"/><use class="s3" href="#pm130"/><use class="s4" href="#pm130"/><use class="s5" href="#pm130"/><use class="s6" href="#pm130"/><use class="s7" href="#pm130"/><use class="s8" href="#pm130"/></svg></div></div><section class="scene pic-left "><div class="wipe" aria-hidden="true"><div class="lane d" style="clip-path:url(#d131)"></div><svg class="soft d" viewBox="0 0 1 1" preserveAspectRatio="none"><use class="s1" href="#pd131"/><use class="s2" href="#pd131"/><use class="s3" href="#pd131"/><use class="s4" href="#pd131"/><use class="s5" href="#pd131"/><use class="s6" href="#pd131"/><use class="s7" href="#pd131"/><use class="s8" href="#pd131"/></svg><div class="lane m" style="clip-path:url(#m132)"></div><svg class="soft m" viewBox="0 0 1 1" preserveAspectRatio="none"><use class="s1" href="#pm132"/><use class="s2" href="#pm132"/><use class="s3" href="#pm132"/><use class="s4" href="#pm132"/><use class="s5" href="#pm132"/><use class="s6" href="#pm132"/><use class="s7" href="#pm132"/><use class="s8" href="#pm132"/></svg></div><figure class="shot"><picture><source type="image/avif" srcset="../assets/img/walkway-640.avif 640w, ../assets/img/walkway-1300.avif 1300w" sizes="(max-width:760px) 100vw, 54vw"><img src="../assets/img/walkway-1300.webp" srcset="../assets/img/walkway-640.webp 640w, ../assets/img/walkway-1300.webp 1300w" sizes="(max-width:760px) 100vw, 54vw" width="2250" height="2200" alt="A worker with a walk-behind scrubber cleaning a green walkway between yellow rails in a warehouse" loading="lazy" decoding="async"></picture><figcaption>Scrubbing a walkway</figcaption></figure>
+<div class="wrap"><div class="say"><h2>Between the rails too</h2><p>This walkway is too narrow for a ride-on, so we walked a small scrubber down it.</p><p>We clean buildings that are empty and buildings that run around the clock. We plan the job around your forklifts, your trucks and your shifts.</p></div></div></section><div class="turn go-l" style="--k:1"><div class="wipe" aria-hidden="true"><div class="lane d" style="clip-path:url(#d133)"></div><svg class="soft d" viewBox="0 0 1 1" preserveAspectRatio="none"><use class="s1" href="#pd133"/><use class="s2" href="#pd133"/><use class="s3" href="#pd133"/><use class="s4" href="#pd133"/><use class="s5" href="#pd133"/><use class="s6" href="#pd133"/><use class="s7" href="#pd133"/><use class="s8" href="#pd133"/></svg><div class="lane m" style="clip-path:url(#m134)"></div><svg class="soft m" viewBox="0 0 1 1" preserveAspectRatio="none"><use class="s1" href="#pm134"/><use class="s2" href="#pm134"/><use class="s3" href="#pm134"/><use class="s4" href="#pm134"/><use class="s5" href="#pm134"/><use class="s6" href="#pm134"/><use class="s7" href="#pm134"/><use class="s8" href="#pm134"/></svg></div></div><section class="scene pic-right tallpic"><div class="wipe" aria-hidden="true"><div class="lane d" style="clip-path:url(#d135)"></div><svg class="soft d" viewBox="0 0 1 1" preserveAspectRatio="none"><use class="s1" href="#pd135"/><use class="s2" href="#pd135"/><use class="s3" href="#pd135"/><use class="s4" href="#pd135"/><use class="s5" href="#pd135"/><use class="s6" href="#pd135"/><use class="s7" href="#pd135"/><use class="s8" href="#pd135"/></svg><div class="lane m" style="clip-path:url(#m136)"></div><svg class="soft m" viewBox="0 0 1 1" preserveAspectRatio="none"><use class="s1" href="#pm136"/><use class="s2" href="#pm136"/><use class="s3" href="#pm136"/><use class="s4" href="#pm136"/><use class="s5" href="#pm136"/><use class="s6" href="#pm136"/><use class="s7" href="#pm136"/><use class="s8" href="#pm136"/></svg></div><figure class="shot"><picture><source type="image/avif" srcset="../assets/img/aisle-640.avif 640w, ../assets/img/aisle-1200.avif 1200w, ../assets/img/aisle-1700.avif 1700w" sizes="(max-width:760px) 100vw, 54vw"><img src="../assets/img/aisle-1200.webp" srcset="../assets/img/aisle-640.webp 640w, ../assets/img/aisle-1200.webp 1200w, ../assets/img/aisle-1700.webp 1700w" sizes="(max-width:760px) 100vw, 54vw" width="2500" height="3333" alt="A very long empty warehouse with a glossy, freshly scrubbed floor, yellow lines and painted bay numbers" loading="lazy" decoding="async"></picture><figcaption>Every bay number clear again</figcaption></figure>
+<div class="wrap"><div class="say"><h2>How often should it be done?</h2><p>It depends on what you store and how busy the floor is. A busy site may need us every day. A quiet one may only need us every three months.</p><ul class="marks"><li>Before an audit or a new client visit</li><li>When you change what you store</li><li>When a lease ends or a new one starts</li><li>When dust starts to show on the stock</li></ul></div></div></section><div class="turn go-r" style="--k:1"><div class="wipe" aria-hidden="true"><div class="lane d" style="clip-path:url(#d137)"></div><svg class="soft d" viewBox="0 0 1 1" preserveAspectRatio="none"><use class="s1" href="#pd137"/><use class="s2" href="#pd137"/><use class="s3" href="#pd137"/><use class="s4" href="#pd137"/><use class="s5" href="#pd137"/><use class="s6" href="#pd137"/><use class="s7" href="#pd137"/><use class="s8" href="#pd137"/></svg><div class="lane m" style="clip-path:url(#m138)"></div><svg class="soft m" viewBox="0 0 1 1" preserveAspectRatio="none"><use class="s1" href="#pm138"/><use class="s2" href="#pm138"/><use class="s3" href="#pm138"/><use class="s4" href="#pm138"/><use class="s5" href="#pm138"/><use class="s6" href="#pm138"/><use class="s7" href="#pm138"/><use class="s8" href="#pm138"/></svg></div></div><section class="beside"><div class="wipe" aria-hidden="true"><div class="lane d" style="clip-path:url(#d139)"></div><svg class="soft d" viewBox="0 0 1 1" preserveAspectRatio="none"><use class="s1" href="#pd139"/><use class="s2" href="#pd139"/><use class="s3" href="#pd139"/><use class="s4" href="#pd139"/><use class="s5" href="#pd139"/><use class="s6" href="#pd139"/><use class="s7" href="#pd139"/><use class="s8" href="#pd139"/></svg><div class="lane m" style="clip-path:url(#m140)"></div><svg class="soft m" viewBox="0 0 1 1" preserveAspectRatio="none"><use class="s1" href="#pm140"/><use class="s2" href="#pm140"/><use class="s3" href="#pm140"/><use class="s4" href="#pm140"/><use class="s5" href="#pm140"/><use class="s6" href="#pm140"/><use class="s7" href="#pm140"/><use class="s8" href="#pm140"/></svg></div><div class="wrap"><div><h2>Before we arrive</h2><ul class="marks"><li>Put as much as you can on pallets and up in the racking</li><li>Clear small rubbish and loose wrap off the floor</li><li>Tell us about site inductions, so we do them first</li><li>Show us the bad spots when we come to quote</li></ul></div><figure class="bigrev"><blockquote><p>We used Sweep Scrub to give our warehouse a super thorough clean and Abraham and the team were an absolute pleasure to work with. The attention to detail was extremely impressive and we can’t describe how happy we are with the results.</p></blockquote><figcaption><span class="stars" role="img" aria-label="5 stars">★★★★★</span> Danny, Google review</figcaption></figure></div></section><div class="turn go-r" style="--k:0.8"><div class="wipe" aria-hidden="true"><div class="lane d" style="clip-path:url(#d141)"></div><svg class="soft d" viewBox="0 0 1 1" preserveAspectRatio="none"><use class="s1" href="#pd141"/><use class="s2" href="#pd141"/><use class="s3" href="#pd141"/><use class="s4" href="#pd141"/><use class="s5" href="#pd141"/><use class="s6" href="#pd141"/><use class="s7" href="#pd141"/><use class="s8" href="#pd141"/></svg><div class="lane m" style="clip-path:url(#m142)"></div><svg class="soft m" viewBox="0 0 1 1" preserveAspectRatio="none"><use class="s1" href="#pm142"/><use class="s2" href="#pm142"/><use class="s3" href="#pm142"/><use class="s4" href="#pm142"/><use class="s5" href="#pm142"/><use class="s6" href="#pm142"/><use class="s7" href="#pm142"/><use class="s8" href="#pm142"/></svg></div></div><section class="qa"><div class="wipe" aria-hidden="true"><div class="lane d" style="clip-path:url(#d143)"></div><svg class="soft d" viewBox="0 0 1 1" preserveAspectRatio="none"><use class="s1" href="#pd143"/><use class="s2" href="#pd143"/><use class="s3" href="#pd143"/><use class="s4" href="#pd143"/><use class="s5" href="#pd143"/><use class="s6" href="#pd143"/><use class="s7" href="#pd143"/><use class="s8" href="#pd143"/></svg><div class="lane m" style="clip-path:url(#m144)"></div><svg class="soft m" viewBox="0 0 1 1" preserveAspectRatio="none"><use class="s1" href="#pm144"/><use class="s2" href="#pm144"/><use class="s3" href="#pm144"/><use class="s4" href="#pm144"/><use class="s5" href="#pm144"/><use class="s6" href="#pm144"/><use class="s7" href="#pm144"/><use class="s8" href="#pm144"/></svg></div><div class="wrap"><h2>Questions people ask</h2><div class="qs"><details open><summary>Can you clean while we are open?</summary><p>Yes. Our sweepers keep the dust down and our scrubbers pick up their own water, so work can go on around us.</p></details><details><summary>How much does it cost to clean a warehouse?</summary><p>We need to see it first. We visit, look at the floor, then give you a written quote with a fixed price. The quote is free.</p></details><details><summary>Can you deal with bird mess?</summary><p>Yes. We remove bird waste and clean the area afterwards.</p></details><details><summary>Can you come after hours?</summary><p>Yes. We mostly work normal hours, but nights and weekends can be arranged for an extra fee.</p></details></div></div></section><div class="turn go-r" style="--k:0.8"><div class="wipe" aria-hidden="true"><div class="lane d" style="clip-path:url(#d145)"></div><svg class="soft d" viewBox="0 0 1 1" preserveAspectRatio="none"><use class="s1" href="#pd145"/><use class="s2" href="#pd145"/><use class="s3" href="#pd145"/><use class="s4" href="#pd145"/><use class="s5" href="#pd145"/><use class="s6" href="#pd145"/><use class="s7" href="#pd145"/><use class="s8" href="#pd145"/></svg><div class="lane m" style="clip-path:url(#m146)"></div><svg class="soft m" viewBox="0 0 1 1" preserveAspectRatio="none"><use class="s1" href="#pm146"/><use class="s2" href="#pm146"/><use class="s3" href="#pm146"/><use class="s4" href="#pm146"/><use class="s5" href="#pm146"/><use class="s6" href="#pm146"/><use class="s7" href="#pm146"/><use class="s8" href="#pm146"/></svg></div></div><section class="quote" id="quote"><div class="wipe" aria-hidden="true"><div class="lane d" style="clip-path:url(#d147)"></div><svg class="soft d" viewBox="0 0 1 1" preserveAspectRatio="none"><use class="s1" href="#pd147"/><use class="s2" href="#pd147"/><use class="s3" href="#pd147"/><use class="s4" href="#pd147"/><use class="s5" href="#pd147"/><use class="s6" href="#pd147"/><use class="s7" href="#pd147"/><use class="s8" href="#pd147"/></svg><div class="lane m" style="clip-path:url(#m148)"></div><svg class="soft m" viewBox="0 0 1 1" preserveAspectRatio="none"><use class="s1" href="#pm148"/><use class="s2" href="#pm148"/><use class="s3" href="#pm148"/><use class="s4" href="#pm148"/><use class="s5" href="#pm148"/><use class="s6" href="#pm148"/><use class="s7" href="#pm148"/><use class="s8" href="#pm148"/></svg></div><div class="wrap"><nav class="also" aria-label="Related pages"><p>See also</p><a class="go" href="../industrial-sweeping/">Industrial sweeping</a><a class="go" href="../industrial-scrubbing/">Industrial scrubbing</a><a class="go" href="../bond-cleaning/">Exit cleans</a></nav><div class="qgrid"><div class="qcall"><h2>Got Dust? Call Us!</h2><a class="big" href="tel:1300479337">1300 <br>479 <br>337</a><p>We come and look, then give you a fixed price in writing. No obligation.</p></div>
+<div class="dock"><form class="form" id="form" novalidate data-job="Warehouse cleaning">
+<fieldset class="step" data-step="1"><legend>What needs cleaning?</legend><div class="picks"><label class="pick"><input type="radio" name="floor" value="Warehouse" checked><span>Warehouse</span></label><label class="pick"><input type="radio" name="floor" value="Factory"><span>Factory</span></label><label class="pick"><input type="radio" name="floor" value="Exit clean"><span>Exit clean</span></label><label class="pick"><input type="radio" name="floor" value="Yard or car park"><span>Yard or car park</span></label><label class="pick"><input type="radio" name="floor" value="Building site"><span>Building site</span></label><label class="pick"><input type="radio" name="floor" value="Something else"><span>Something else</span></label></div>
+<label class="jobl">The job<select name="job"><option>Not sure yet</option><option>Industrial sweeping</option><option>Industrial scrubbing</option><option>Hot water pressure cleaning</option><option selected>Warehouse cleaning</option><option>Factory cleaning</option><option>Exit cleans</option><option>Commercial floors</option></select></label><p class="also1" hidden><b>You ticked:</b> <span></span> <button type="button">Clear</button></p><input type="hidden" name="ticked">
+<div class="two"><label>Suburb or town<input name="suburb" autocomplete="address-level2"></label><label>Roughly how big?<input name="size" placeholder="2000 square metres"></label></div>
+<button class="btn next" type="button">Next: your details</button></fieldset>
+<fieldset class="step" data-step="2"><legend>Who do we call?</legend>
+<div class="two"><label>Your name<input name="name" autocomplete="name" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel" required></label></div>
+<div class="two"><label>Business<input name="business" autocomplete="organization"></label><label>Email<input name="email" type="email" autocomplete="email"></label></div>
+<label>What is on the floor?<textarea name="note" rows="3" placeholder="Dust, oil, tyre marks, a spill"></textarea></label>
+<div class="ends"><button class="btn" type="submit">Ask for a quote</button><button class="back" type="button">Back</button></div></fieldset>
+<p class="done" role="status" hidden>This is a preview, so nothing was sent.</p><p class="err" role="alert" hidden></p>
+<noscript><style>.form .btn,.form .back{display:none}</style><p class="done">To get a quote, call <a href="tel:1300479337">1300 479 337</a>.</p></noscript></form></div></div></div></section></main><footer class="foot"><div class="wrap fgrid">
+<a class="logo flogo" href="../"><picture><source media="(max-width:760px)" srcset="../assets/logo.svg" width="836" height="374"><img src="../assets/logo-stripes.svg" width="24836" height="372" alt="Sweep Scrub" loading=lazy></picture></a>
+<div class="fmid"><p class="farea">We work across Adelaide and regional South Australia.</p><ul class="fserv"><li><a href="../industrial-sweeping/">Industrial sweeping</a></li><li><a href="../industrial-scrubbing/">Industrial scrubbing</a></li><li><a href="../pressure-washing/">Hot water pressure cleaning</a></li><li><a href="../warehouse-cleaning-adelaide/">Warehouse cleaning</a></li><li><a href="../factory-cleaning-adelaide/">Factory cleaning</a></li><li><a href="../bond-cleaning/">Exit cleans</a></li><li><a href="../commercial-cleaning/">Commercial floors</a></li><li><a href="../our-work/">Our work and reviews</a></li><li><a href="../contact-us/">Contact</a></li></ul></div>
+<address>89 Ninth Ave<br>Woodville North SA 5012<br><a href="mailto:info@sweepscrub.com.au">info@sweepscrub.com.au</a><br><a href="tel:1300479337">1300 479 337</a></address>
+<p class="abn">Sweep Scrub Pty Ltd<br>ABN 96 008 021 583</p></div>
+<p class="credit">© 2026 MP Launch. Website design by MP Launch.</p></footer>
+<div class="callbar"><a href="tel:1300479337"><span>Got Dust? Call Us!</span><b>1300 479 337</b></a><a class="fq" href="#form">Free quote</a></div>
+<button class="tab t1 jsonly" type="button" aria-haspopup="dialog" data-why>Why these pages?</button><button class="tab t2 jsonly" type="button" aria-haspopup="dialog">Design concept</button><dialog class="why" id="why" aria-labelledby="whyh"><div class="whyin"><div class="whytop"><h2 id="whyh" tabindex="-1" autofocus>Why these pages?</h2><button class="btn px" type="button" data-close>Close</button></div>
+<div class="ba"><div class="was"><h3>Today</h3><p>Google shows your website on its first page for searches made about</p><b>570</b><p>times a month</p></div><div class="now"><h3>New website</h3><p>has a page made for searches made about</p><b>1,120</b><p>times a month</p></div></div>
+<p>Today’s number is 29 different searches. Most are small, 10 to 70 a month, and some are questions about mops. The bigger local ones, “commercial cleaning adelaide” (320 a month) and “pressure cleaning adelaide” (260 a month), do not show your website on the first page today.</p>
+<h3>Every page and the search it is made for</h3><ul class="prow"><li><a href="../">Home</a><span>Made for “industrial cleaning” and 2 more like it</span><b>100</b><i>rebuilt</i></li><li><a href="../pressure-washing/">Hot water pressure cleaning</a><span>Made for “pressure cleaning adelaide” and 2 more like it</span><b>400</b><i>rebuilt</i></li><li><a href="../commercial-cleaning/">Commercial floors</a><span>Made for “commercial cleaning adelaide” and 1 more like it</span><b>370</b><i>rebuilt</i></li><li><a href="../bond-cleaning/">Exit cleans</a><span>Made for “exit clean adelaide”</span><b>90</b><i>rebuilt</i></li><li><a href="../industrial-scrubbing/">Industrial scrubbing</a><span>Made for “concrete floor cleaning” and 4 more like it</span><b>70</b><i>rebuilt</i></li><li><a href="../industrial-sweeping/">Industrial sweeping</a><span>Made for “industrial sweeping” and 3 more like it</span><b>40</b><i>rebuilt</i></li><li><a href="../factory-cleaning-adelaide/">Factory cleaning</a><span>Made for “factory cleaning” and 2 more like it</span><b>30</b><i>rebuilt</i></li><li><a href="../warehouse-cleaning-adelaide/">Warehouse cleaning</a><span>Made for “warehouse cleaning” and 1 more like it</span><b>20</b><i>rebuilt</i></li><li><a href="../our-work/">Our work and reviews</a><span>For people already looking at you. No search counted.</span><b></b><i>new page</i></li><li><a href="../contact-us/">Contact</a><span>For people already looking at you. No search counted.</span><b></b><i>rebuilt</i></li><li class="tot"><strong>Every page added up</strong><span></span><b>1,120</b><i>a month</i></li></ul>
+<p class="sm">Google’s own monthly figures, December 2026. A page made for a search is not a promise of a position.</p>
+<p class="sm">Each search is counted once, with different spellings joined together. Today’s figures count all of Australia. The new website’s figures count South Australia only. Some people typing “commercial cleaning” want an office cleaner. We left out “end of lease cleaning adelaide” (590 a month) and “bond cleaning adelaide” (170 a month), because most of those people are moving out of a house.</p></div></dialog>
+<dialog class="about" aria-labelledby="abh"><h2 id="abh">About this preview</h2>
+<p>This is a design concept made by MP Launch to show Sweep Scrub what a new website could look like. It is not the live website.</p>
+<p>The photos, reviews and facts come from the Sweep Scrub website and Google listing. The quote form does not send anything.</p>
+<form method="dialog"><button class="btn">Close</button></form></dialog><script src="../assets/site.js" defer></script></body></html>
