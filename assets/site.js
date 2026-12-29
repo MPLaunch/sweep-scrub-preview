@@ -2,35 +2,15 @@
   var d = document, $ = function (i) { return d.getElementById(i); }, root = d.documentElement;
   var still = matchMedia("(prefers-reduced-motion:reduce)").matches;
   root.classList.add("js");
-  /* The floor cleans itself as you scroll: each turn of the path is dirty until you reach it, then one wet pass scrubs across it.
-     Words never sit in a turn, so they are always on clean floor. Once clean it stays clean, scrolling up included.
-     No scroll, no JS or reduced motion: all clean. */
-  if (!still) (function () {
-    var T = [], on = false;
-    function want(t) { var H = innerHeight, bar = innerWidth <= 760 ? 64 : 0; return Math.max(0, Math.min(1, ((H - bar) * .88 - t.el.getBoundingClientRect().top) / (H * .3))); }
-    function draw() {
-      var more = false;
-      T = T.filter(function (t) {
-        t.to = Math.max(t.to, want(t)); t.p += (t.to - t.p) * .2; if (t.to - t.p < .004) t.p = t.to; else more = true;
-        var s = t.w.style, W = t.el.clientWidth, x = t.p * (W + 60);
-        if (t.p >= 1) { t.dry = (t.dry || 0) + 1; s.clipPath = ""; s.setProperty("--f", W + "px"); s.setProperty("--wet", Math.max(0, 1 - t.dry / 50)); more = true; if (t.dry < 50) return true; s.cssText = ""; return false; }
-        s.clipPath = t.r ? "inset(0 " + (W - x) + "px 0 -60px round 0 60px 60px 0)" : "inset(0 -60px 0 " + (W - x) + "px round 60px 0 0 60px)";
-        s.setProperty("--f", x + "px"); s.setProperty("--wet", 1); return true; });
-      on = more && T.length > 0; if (on) requestAnimationFrame(draw);
-    }
-    addEventListener("scroll", function () {
-      root.classList.add("moving");
-      d.querySelectorAll(".turn").forEach(function (el) { if (el.getBoundingClientRect().top > innerHeight - 40) T.push({ el: el, w: el.firstElementChild, r: el.classList.contains("go-r"), p: 0, to: 0 }); });
-      draw(); addEventListener("scroll", function () { if (!on && T.length) { on = true; requestAnimationFrame(draw); } }, { passive: true });
-    }, { once: true, passive: true });
-  })();
-
   /* menu */
   var mb = d.querySelector(".menu"), sh = $("sheet");
   function menu(o) { sh.hidden = !o; mb.setAttribute("aria-expanded", o); mb.textContent = o ? "Close" : "Menu"; }
   if (mb) { mb.addEventListener("click", function () { menu(sh.hidden); });
     sh.addEventListener("click", function (e) { if (e.target.closest("a")) menu(false); });
     d.addEventListener("keydown", function (e) { if (e.key === "Escape" && !sh.hidden) { menu(false); mb.focus(); } }); }
+
+  /* the Services list closes once a link in it is used */
+  var dr = d.querySelector(".drop"); if (dr) { dr.addEventListener("click", function () { d.activeElement.blur(); }); dr.addEventListener("keydown", function (e) { if (e.key === "Escape") d.activeElement.blur(); }); }
 
   /* about this preview */
   var ab = d.querySelector(".about"), tb = d.querySelector(".t2");
@@ -54,16 +34,6 @@
       if (d.readyState === "complete") arm(); else addEventListener("load", arm);
     }
   }
-
-  /* passes that run once when you reach them: the swept rows and the squeegee. Without scrolling, JS or motion they are already done. */
-  if (!still && "IntersectionObserver" in window) addEventListener("scroll", function () {
-    var io = new IntersectionObserver(function (n) { n.forEach(function (x) { if (x.isIntersecting) { x.target.classList.remove("wait"); io.unobserve(x.target); } }); }, { rootMargin: "0px 0px -14% 0px" });
-    d.querySelectorAll(".track li,.sq").forEach(function (el) { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("wait"); io.observe(el); } });
-  }, { once: true, passive: true });
-
-  /* one spill, before and after */
-  var sp = $("spill");
-  if (sp) { var sr = sp.querySelector("input"), mv = function () { sp.style.setProperty("--p", Math.max(3, Math.min(97, sr.value)) + "%"); }; sr.addEventListener("input", mv); mv(); }
 
   /* quote form: posts nowhere. What the visitor picks is kept for this visit only, so it follows them from page to page. */
   var f = $("form");
@@ -100,23 +70,20 @@
       var bad = !f.elements.name.value.trim() ? "name" : f.elements.phone.value.replace(/\D/g, "").length < 8 ? "phone" : "";
       if (bad) { err.textContent = bad === "name" ? "Please add your name." : "Please add a phone number we can call."; err.hidden = false; f.elements[bad].focus(); return; }
       err.hidden = true; done.hidden = false; f.querySelector("[type=submit]").disabled = true; Q = {}; try { sessionStorage.removeItem(QK); } catch (_) {} });
-    d.querySelectorAll("[data-floor]").forEach(function (a) { a.addEventListener("click", function () {
-      var r = [].find.call(f.querySelectorAll("input[name=floor]"), function (x) { return x.value === a.dataset.floor; });
-      if (r) { r.checked = true; Q.floor = r.value; keep(); fit(); step(1); setTimeout(function () { r.focus({ preventScroll: true }); }, 60); } }); });
   }
 
-  /* clean this floor */
+  /* clean this floor (industrial-scrubbing only). The dirt is drawn from the plain before photo beside it. */
   var y = $("yard");
   if (y) {
-    var bi = y.querySelector(".before img"), cv = d.createElement("canvas"), c = cv.getContext("2d"), pct = $("pct").firstElementChild, btn = $("show");
+    var bi = d.querySelector(".playgrid .pair img"), cv = d.createElement("canvas"), c = cv.getContext("2d"), pct = $("pct").firstElementChild, btn = $("show");
     var W, H, dw, x0, y0, on = false, ready = false, cells = {}, clean = false, GX = 24, GY = 14, deck = d.createElement("div"), t;
-    y.classList.add("live"); y.tabIndex = 0; y.setAttribute("role", "group"); d.querySelector(".ctl").hidden = false;
+    y.tabIndex = 0; y.setAttribute("role", "group");
     y.setAttribute("aria-label", "Dirty yard. Use the arrow keys to drive the scrubber over it, or use the Show the clean floor button.");
     deck.className = "deck"; deck.innerHTML = "<i></i><i></i><span>Drag to scrub</span>"; y.appendChild(cv); y.appendChild(deck);
     var place = function (x, v) { deck.style.transform = "translate(" + x + "px," + v + "px)"; };
     var paint = function () { // the dirty photo, cropped the way the clean one is
       var r = y.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 1.5), iw = bi.naturalWidth, ih = bi.naturalHeight; if (!iw) return;
-      W = y.clientWidth; H = y.clientHeight; dw = Math.max(130, Math.min(W * .15, 300)); y.style.setProperty("--dw", dw + "px");
+      W = y.clientWidth; H = y.clientHeight; dw = Math.max(84, Math.min(W * .17, 190)); y.style.setProperty("--dw", dw + "px");
       cv.width = W * k; cv.height = H * k; c.setTransform(k, 0, 0, k, 0, 0); c.globalCompositeOperation = "source-over";
       var s = Math.max(W / iw, H / ih); c.drawImage(bi, (W - iw * s) / 2, (H - ih * s) / 2, iw * s, ih * s);
       cells = {}; clean = false; cv.style.opacity = 1; btn.textContent = "Show the clean floor"; pct.textContent = "0"; x0 = null; ready = true; y.classList.add("ready");
